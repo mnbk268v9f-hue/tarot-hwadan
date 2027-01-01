@@ -619,6 +619,95 @@ body {
   transform: rotate(180deg);
 }
 
+/* 3D flip reveal controls */
+.reveal-bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  margin-bottom: 14px;
+  padding: 0 2px;
+}
+
+.reveal-hint {
+  font-size: 13px;
+  color: var(--ink-muted);
+  font-weight: 500;
+}
+
+.btn-flip-all {
+  appearance: none;
+  background: var(--gold-soft);
+  border: 1px solid var(--gold);
+  color: #6B5329;
+  border-radius: 999px;
+  padding: 7px 14px;
+  font-family: "Pretendard", sans-serif;
+  font-size: 12.5px;
+  font-weight: 700;
+  cursor: pointer;
+  white-space: nowrap;
+  transition: transform 0.12s ease, opacity 0.2s ease;
+}
+
+.btn-flip-all:active { transform: scale(0.96); }
+.btn-flip-all.done { opacity: 0; pointer-events: none; }
+
+.flip-scene {
+  width: 100%;
+  aspect-ratio: 5 / 8;
+  perspective: 900px;
+  cursor: pointer;
+}
+
+.flip-card {
+  width: 100%;
+  height: 100%;
+  position: relative;
+  transform-style: preserve-3d;
+  transition: transform 0.65s cubic-bezier(0.22, 0.8, 0.25, 1);
+  border-radius: 10px;
+}
+
+.flip-card.flipped {
+  transform: rotateY(180deg);
+}
+
+.flip-face {
+  position: absolute;
+  inset: 0;
+  border-radius: 10px;
+  backface-visibility: hidden;
+  -webkit-backface-visibility: hidden;
+  overflow: hidden;
+  border: 1px solid rgba(184, 147, 82, 0.55);
+  box-shadow: 0 10px 24px rgba(105, 86, 62, 0.18);
+}
+
+.flip-back {
+  background: #F4ECE6 url("card-back.jpg") center / cover no-repeat;
+}
+
+.flip-front {
+  transform: rotateY(180deg);
+  background: #FFFFFF;
+}
+
+.flip-front img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+.reading-item.locked {
+  display: none;
+}
+
+.teaser-box.locked {
+  display: none;
+}
+
 .res-art-badge {
   position: relative;
   z-index: 1;
@@ -1069,9 +1158,13 @@ body {
 
     <!-- Step 4: Result -->
     <div id="viewResult" class="hidden">
+      <div class="reveal-bar" id="revealBar">
+        <span class="reveal-hint" id="revealHint">카드를 하나씩 눌러 뒤집어 보세요</span>
+        <button type="button" class="btn-flip-all" id="flipAllBtn">한번에 뒤집기</button>
+      </div>
       <div class="result-grid" id="resultGrid"></div>
       <div class="reading-list" id="readingList"></div>
-      <div class="teaser-box" id="teaserBox">
+      <div class="teaser-box locked" id="teaserBox">
         <h3 class="teaser-title">이 배열의 심화 해석은 1:1 상담에서 이어져요</h3>
         <p class="teaser-blur" id="teaserBlur">이 카드 조합에서 가장 중요한 변화의 시기와 상대의 진짜 속마음, 지금 먼저 움직여야 할지 기다려야 할지의 답은…</p>
         <p class="teaser-sub" id="teaserSub"><strong>언제쯤 풀릴지 · 진짜 속마음 · 내가 취할 행동</strong>까지<br>뽑은 카드 복사(또는 화면 캡처)해서 DM으로 보내 주세요.</p>
@@ -1425,6 +1518,7 @@ body {
     var picks = state.picked.map(function (idx) { return state.pool[idx]; });
     saveJournal(sp, picks);
 
+    var revealedCount = 0;
     var rg = document.getElementById("resultGrid");
     rg.className = "result-grid cols-" + sp.count;
     rg.innerHTML = "";
@@ -1432,22 +1526,42 @@ body {
     var rl = document.getElementById("readingList");
     rl.innerHTML = "";
 
+    var teaserBox = document.getElementById("teaserBox");
+    if (teaserBox) teaserBox.classList.add("locked");
+
+    var hint = document.getElementById("revealHint");
+    var flipAllBtn = document.getElementById("flipAllBtn");
+    if (hint) hint.textContent = "카드를 하나씩 눌러 뒤집어 보세요 (0/" + picks.length + ")";
+    if (flipAllBtn) {
+      flipAllBtn.classList.remove("done");
+      flipAllBtn.textContent = "한번에 뒤집기";
+    }
+
+    var flipTriggers = [];
+
     picks.forEach(function (p, i) {
       var c = p.card;
-      var suit = c[0], num = c[1], kr = c[2], en = c[3], kws = c[4], up = c[5], rev = c[6];
+      var kr = c[2], en = c[3], kws = c[4], up = c[5], rev = c[6];
       var orientLabel = p.reversed ? "역방향" : "정방향";
 
       var cw = document.createElement("div");
       cw.className = "res-card-wrap";
       cw.innerHTML =
         '<div class="res-pos">' + sp.slots[i] + '</div>' +
-        '<img class="res-art" src="' + cardImg(c) + '" alt="' + kr + '" style="object-fit:cover;display:block;' + (p.reversed ? 'transform:rotate(180deg);' : '') + '">' +
-        '<div class="res-name">' + kr + '</div>' +
-        '<div class="res-orient' + (p.reversed ? ' rev' : '') + '">' + orientLabel + '</div>';
+        '<div class="flip-scene" role="button" tabindex="0" aria-label="' + sp.slots[i] + ' 카드 뒤집기">' +
+          '<div class="flip-card">' +
+            '<div class="flip-face flip-back"></div>' +
+            '<div class="flip-face flip-front">' +
+              '<img src="' + cardImg(c) + '" alt="' + kr + '"' + (p.reversed ? ' style="transform:rotate(180deg);"' : '') + '>' +
+            '</div>' +
+          '</div>' +
+        '</div>' +
+        '<div class="res-name">?</div>' +
+        '<div class="res-orient">눌러서 확인</div>';
       rg.appendChild(cw);
 
       var item = document.createElement("div");
-      item.className = "reading-item";
+      item.className = "reading-item locked";
       item.innerHTML =
         '<div class="ri-head">' +
           '<span class="ri-pos">' + sp.slots[i] + '</span>' +
@@ -1457,7 +1571,46 @@ body {
         '<div class="kw-row">' + kws.map(function (k) { return '<span class="kw-pill">' + k + '</span>'; }).join("") + '</div>' +
         '<p class="ri-text">' + (p.reversed ? rev : up) + '</p>';
       rl.appendChild(item);
+
+      var fc = cw.querySelector(".flip-card");
+      var nm = cw.querySelector(".res-name");
+      var or = cw.querySelector(".res-orient");
+      var revealed = false;
+
+      function doFlip() {
+        if (revealed) return;
+        revealed = true;
+        revealedCount++;
+        fc.classList.add("flipped");
+        setTimeout(function () {
+          nm.textContent = kr;
+          or.textContent = orientLabel;
+          if (p.reversed) or.classList.add("rev");
+          item.classList.remove("locked");
+        }, 280);
+
+        if (revealedCount < picks.length) {
+          if (hint) hint.textContent = "카드를 하나씩 눌러 뒤집어 보세요 (" + revealedCount + "/" + picks.length + ")";
+        } else {
+          if (hint) hint.textContent = "모든 카드가 펼쳐졌어요 ✨";
+          if (flipAllBtn) flipAllBtn.classList.add("done");
+          setTimeout(function () {
+            if (teaserBox) teaserBox.classList.remove("locked");
+          }, 360);
+        }
+      }
+
+      cw.querySelector(".flip-scene").addEventListener("click", doFlip);
+      flipTriggers.push(doFlip);
     });
+
+    if (flipAllBtn) {
+      flipAllBtn.onclick = function () {
+        flipTriggers.forEach(function (fn, idx) {
+          setTimeout(fn, idx * 140);
+        });
+      };
+    }
 
     var tb = document.getElementById("teaserBlur");
     if (tb) tb.textContent = TEASER_LINES[state.topic] || TEASER_LINES["기타"];
