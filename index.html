@@ -54,7 +54,7 @@ body {
   flex-direction: column;
 }
 
-/* Story Intro Screen — full-bleed dark cinematic prologue (like 재능관) */
+/* Story Intro Screen — serene bright Kinfolk editorial prologue */
 .intro-screen {
   position: fixed;
   inset: 0;
@@ -66,122 +66,115 @@ body {
   align-items: center;
   justify-content: flex-start;
   text-align: center;
-  padding: calc(24px + env(safe-area-inset-top)) 22px calc(76px + env(safe-area-inset-bottom));
+  padding: calc(24px + env(safe-area-inset-top)) 26px calc(84px + env(safe-area-inset-bottom));
   cursor: pointer;
   background:
-    linear-gradient(180deg, rgba(12, 8, 6, 0.62) 0%, rgba(12, 8, 6, 0.52) 40%, rgba(12, 8, 6, 0.84) 100%),
-    url("intro-bg.jpg") center / cover no-repeat fixed;
-  background-color: #120D09;
-  color: #FFFDF9;
+    radial-gradient(ellipse 85% 40% at 20% 0%, rgba(242, 224, 220, 0.36) 0%, transparent 62%),
+    radial-gradient(ellipse 80% 38% at 85% 6%, rgba(220, 230, 214, 0.38) 0%, transparent 58%),
+    #FAF6F0;
+  color: #24201C;
 }
 
 .intro-topbar {
   width: 100%;
-  max-width: 440px;
+  max-width: 420px;
   display: flex;
   justify-content: space-between;
   align-items: center;
-  margin-bottom: 36px;
+  margin-bottom: 44px;
 }
 
 .intro-brand {
   font-family: "Hahmlet", serif;
-  font-size: 13.5px;
-  letter-spacing: 0.1em;
-  color: rgba(255, 246, 232, 0.82);
+  font-size: 13px;
+  letter-spacing: 0.12em;
+  color: #7B7064;
 }
 
 .intro-skip {
   appearance: none;
-  background: rgba(255, 255, 255, 0.1);
-  border: 1px solid rgba(255, 246, 232, 0.35);
-  color: #FFFDF9;
+  background: transparent;
+  border: 1px solid #DFD4C4;
+  color: #6B6156;
   border-radius: 999px;
   padding: 6px 14px;
-  font-size: 12.5px;
+  font-size: 12px;
   font-weight: 600;
   cursor: pointer;
-  backdrop-filter: blur(4px);
-  -webkit-backdrop-filter: blur(4px);
 }
 
 .intro-stack {
   width: 100%;
-  max-width: 420px;
+  max-width: 390px;
   display: flex;
   flex-direction: column;
   align-items: center;
-  gap: 0;
-  margin-top: 6vh;
+  gap: 34px;
+  margin-top: 4vh;
 }
 
 .intro-chapter {
   width: 100%;
-  padding: 28px 6px;
-  border-bottom: 1px solid rgba(255, 235, 205, 0.18);
+  padding: 6px 4px;
+  border: none;
+  background: transparent;
   animation: introFade 0.6s ease both;
-}
-
-.intro-chapter:last-child {
-  border-bottom: none;
-}
-
-.intro-chapter.first {
-  padding-top: 10px;
 }
 
 .intro-headline {
   margin: 0;
   font-family: "Hahmlet", serif;
-  font-size: 29px;
-  font-weight: 700;
-  line-height: 1.42;
-  color: #FFFFFF;
-  text-shadow: 0 4px 24px rgba(0, 0, 0, 0.85);
+  font-size: 26px;
+  font-weight: 500;
+  line-height: 1.48;
+  letter-spacing: -0.015em;
+  color: #24201C;
+  text-shadow: none;
   word-break: keep-all;
 }
 
 .intro-headline .accent {
-  color: #EE7356;
+  color: #526A4D;
+  font-weight: 600;
 }
 
 .intro-chapter p {
-  margin: 14px 0 0;
-  font-size: 15px;
-  color: rgba(255, 245, 232, 0.88);
-  line-height: 1.72;
-  text-shadow: 0 2px 14px rgba(0, 0, 0, 0.85);
+  margin: 12px 0 0;
+  font-size: 14.5px;
+  color: #6E6358;
+  line-height: 1.78;
+  text-shadow: none;
   word-break: keep-all;
 }
 
 .intro-tap {
-  margin-top: 28px;
-  font-size: 13.5px;
-  font-weight: 700;
-  color: rgba(255, 242, 222, 0.92);
+  margin-top: 38px;
+  font-size: 13px;
+  font-weight: 600;
+  color: #526A4D;
   letter-spacing: 0.06em;
-  text-shadow: 0 2px 12px rgba(0, 0, 0, 0.9);
-  animation: tapPulse 2s ease-in-out infinite;
+  text-shadow: none;
+  animation: tapPulse 2.2s ease-in-out infinite;
 }
 
 .intro-dots {
   display: flex;
   gap: 7px;
-  margin-top: 18px;
+  margin-top: 22px;
 }
 
 .intro-dot {
-  width: 6px;
-  height: 6px;
+  width: 5px;
+  height: 5px;
   border-radius: 50%;
-  background: rgba(255, 242, 222, 0.28);
+  background: #DFD5C7;
   transition: width 0.25s ease, background-color 0.25s ease;
 }
 
 .intro-dot.active {
-  width: 20px;
+  width: 18px;
   border-radius: 999px;
-  background: #EE7356;
+  background: #B89352;
 }
 
 .intro-fade {
