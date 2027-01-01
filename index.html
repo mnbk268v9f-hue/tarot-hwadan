@@ -1,0 +1,926 @@
+<!doctype html>
+<html lang="ko" data-wide>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>타로화단 오늘의 한 장</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:wght@500&family=Hahmlet:wght@400;500;600&display=swap"><link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard/dist/web/static/pretendard.css">
+<style>
+/*
+ * Visual concept exploration (3 distinct objects, no two alike):
+ * 1) Dark purple velvet cloth with brass candlesticks and star charts (fortune-teller cliché).
+ * 2) Sun-bleached wooden beach cabana menu board with painted numbers.
+ * 3) Real sunlit pale travertine marble tabletop with actual textured ivory cotton-paper tarot cards,
+ *    matte champagne-gold hairline frames, and delicate pressed sage-green botanical prints.
+ *
+ * Chosen: #3 — matches 타로화단's exact 2030 editorial photography mood (bg.jpg, card-back.jpg, card-front.jpg).
+ * Ground: full-bleed travertine stone photograph bathed in morning window shadows.
+ * Dark mode: same stone table with lights softly dimmed.
+ * Layout: airy Seoul boutique gallery — serif masthead, minimal underline tabs, 3 tactile cotton cards
+ * resting on stone, then one quiet frosted cotton reading sheet beneath when a card turns.
+ */
+
+:root {
+  --bg-fallback: #EFEAE1;
+  --surface: rgba(251, 249, 244, 0.88);
+  --surface-solid: #FBF9F4;
+  --line: rgba(176, 152, 108, 0.42);
+  --line-soft: rgba(41, 38, 34, 0.10);
+  --ink: #292520;
+  --ink-muted: #5F584E;
+  --sage: #4F614B;
+  --sage-soft: rgba(79, 97, 75, 0.10);
+  --gold: #9E8559;
+  --shadow-card: 0 18px 34px rgba(46, 38, 28, 0.16), 0 4px 10px rgba(46, 38, 28, 0.08);
+  --shadow-panel: 0 16px 40px rgba(46, 38, 28, 0.10);
+  --scrim: rgba(248, 244, 236, 0.24);
+  --radius: 12px;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --bg-fallback: #1B1916;
+    --surface: rgba(34, 31, 27, 0.88);
+    --surface-solid: #26231E;
+    --line: rgba(204, 180, 134, 0.34);
+    --line-soft: rgba(239, 234, 224, 0.12);
+    --ink: #F2ECE1;
+    --ink-muted: #BDB5A7;
+    --sage: #A2B89B;
+    --sage-soft: rgba(162, 184, 155, 0.14);
+    --gold: #CDB384;
+    --shadow-card: 0 20px 38px rgba(0, 0, 0, 0.48), 0 6px 14px rgba(0, 0, 0, 0.28);
+    --shadow-panel: 0 18px 44px rgba(0, 0, 0, 0.42);
+    --scrim: rgba(20, 18, 15, 0.68);
+  }
+}
+
+* {
+  box-sizing: border-box;
+  -webkit-tap-highlight-color: transparent;
+}
+
+html, body {
+  margin: 0;
+  padding: 0;
+  min-height: 100%;
+  background: var(--bg-fallback);
+  color: var(--ink);
+  font-family: "Pretendard", -apple-system, BlinkMacSystemFont, sans-serif;
+  line-height: 1.55;
+}
+
+/* Full-bleed travertine photo backdrop */
+.bg-layer {
+  position: fixed;
+  inset: 0;
+  z-index: 0;
+  background: var(--bg-fallback) url("bg.jpg") center / cover no-repeat;
+  pointer-events: none;
+}
+
+.bg-layer::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: var(--scrim);
+}
+
+.page {
+  position: relative;
+  z-index: 1;
+  width: 100%;
+  max-width: 680px;
+  margin: 0 auto;
+  padding: 36px 20px calc(44px + env(safe-area-inset-bottom));
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+}
+
+/* Editorial Masthead */
+.masthead {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  gap: 8px;
+}
+
+.brand-mark {
+  font-family: "Hahmlet", serif;
+  font-size: 30px;
+  font-weight: 600;
+  letter-spacing: 0.12em;
+  color: var(--ink);
+  margin: 0;
+}
+
+.gold-rule {
+  width: 34px;
+  height: 1px;
+  background: var(--gold);
+  opacity: 0.85;
+  margin: 2px 0;
+}
+
+.today-line {
+  font-size: 13px;
+  letter-spacing: 0.08em;
+  color: var(--ink-muted);
+}
+
+.prompt-text {
+  margin: 8px 0 0;
+  font-family: "Hahmlet", serif;
+  font-size: 15.5px;
+  color: var(--ink);
+  word-break: keep-all;
+  max-width: 28ch;
+  line-height: 1.6;
+}
+
+/* Minimal underline tabs (boutique studio feel) */
+.topics {
+  display: flex;
+  justify-content: center;
+  gap: 22px;
+  border-bottom: 1px solid var(--line-soft);
+  padding: 0 4px;
+}
+
+.topic-btn {
+  appearance: none;
+  background: transparent;
+  border: none;
+  border-bottom: 2px solid transparent;
+  padding: 10px 4px 12px;
+  margin-bottom: -1px;
+  min-height: 44px;
+  font-family: "Pretendard", sans-serif;
+  font-size: 14.5px;
+  font-weight: 500;
+  color: var(--ink-muted);
+  cursor: pointer;
+  transition: color 0.2s ease, border-color 0.2s ease;
+}
+
+.topic-btn[aria-pressed="true"] {
+  color: var(--ink);
+  font-weight: 600;
+  border-bottom-color: var(--sage);
+}
+
+/* 3 real cotton-paper cards on travertine */
+.spread {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 12px;
+  padding: 10px 0 4px;
+}
+
+@media (min-width: 560px) {
+  .spread {
+    gap: 22px;
+    max-width: 560px;
+    width: 100%;
+    margin: 0 auto;
+  }
+}
+
+.card-slot {
+  appearance: none;
+  border: none;
+  padding: 0;
+  margin: 0;
+  background: transparent;
+  aspect-ratio: 5 / 8;
+  perspective: 1100px;
+  cursor: pointer;
+  min-width: 0;
+  transition: opacity 0.4s ease, transform 0.35s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.card-slot:focus-visible {
+  outline: 2px solid var(--sage);
+  outline-offset: 5px;
+  border-radius: var(--radius);
+}
+
+.card-slot.dimmed {
+  opacity: 0.44;
+  transform: scale(0.94);
+}
+
+.card-slot.selected {
+  transform: translateY(-8px) scale(1.03);
+}
+
+.card-slot:not(.flipped):active .card-inner {
+  transform: scale(0.96);
+}
+
+.card-inner {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  transform-style: preserve-3d;
+  transition: transform 0.78s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.card-slot.flipped .card-inner {
+  transform: rotateY(180deg);
+}
+
+.card-face {
+  position: absolute;
+  inset: 0;
+  backface-visibility: hidden;
+  -webkit-backface-visibility: hidden;
+  border-radius: var(--radius);
+  box-shadow: var(--shadow-card);
+  overflow: hidden;
+}
+
+/* Real generated cotton card back */
+.card-back {
+  background: #F4EFE4 url("card-back.jpg") center / cover no-repeat;
+  border: 1px solid rgba(158, 133, 89, 0.38);
+  display: flex;
+  align-items: flex-end;
+  justify-content: center;
+  padding-bottom: 10px;
+}
+
+.card-slot-num {
+  font-family: "Bodoni Moda", "Hahmlet", serif;
+  font-size: 12px;
+  letter-spacing: 0.16em;
+  color: #6E624E;
+  background: rgba(248, 244, 236, 0.82);
+  padding: 2px 9px;
+  border-radius: 999px;
+  border: 1px solid rgba(158, 133, 89, 0.28);
+}
+
+/* Real generated pressed-botanical cotton card front */
+.card-front {
+  transform: rotateY(180deg);
+  background: #F7F3EA url("card-front.jpg") center / cover no-repeat;
+  border: 1px solid rgba(158, 133, 89, 0.45);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 14px 8px 34px;
+  text-align: center;
+  gap: 8px;
+}
+
+.arcana-num {
+  font-family: "Bodoni Moda", "Hahmlet", serif;
+  font-size: 15px;
+  font-weight: 500;
+  letter-spacing: 0.14em;
+  color: #8E7447;
+}
+
+.arcana-divider {
+  width: 18px;
+  height: 1px;
+  background: rgba(142, 116, 71, 0.55);
+}
+
+.arcana-title {
+  font-family: "Hahmlet", serif;
+  font-size: 15px;
+  font-weight: 600;
+  color: #292520;
+  word-break: keep-all;
+  line-height: 1.3;
+}
+
+.arcana-kw {
+  font-size: 10.5px;
+  color: #5A5349;
+  letter-spacing: 0.02em;
+  word-break: keep-all;
+}
+
+@media (min-width: 560px) {
+  .arcana-num { font-size: 18px; }
+  .arcana-title { font-size: 19px; }
+  .arcana-kw { font-size: 12px; }
+}
+
+.empty-hint {
+  text-align: center;
+  font-size: 13.5px;
+  color: var(--ink-muted);
+  margin: 4px 0 0;
+  letter-spacing: 0.01em;
+}
+
+/* Frosted cotton reading sheet */
+.reading-panel {
+  background: var(--surface);
+  -webkit-backdrop-filter: blur(12px);
+  backdrop-filter: blur(12px);
+  border: 1px solid var(--line);
+  border-radius: 16px;
+  padding: 26px 22px 24px;
+  box-shadow: var(--shadow-panel);
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.reading-panel.hidden { display: none; }
+
+.reading-panel.entering {
+  animation: fadeSlide 0.45s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+@keyframes fadeSlide {
+  from { opacity: 0; transform: translateY(12px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+.reading-head {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 12px;
+  border-bottom: 1px solid var(--line-soft);
+  padding-bottom: 12px;
+}
+
+.reading-title {
+  margin: 0;
+  font-family: "Hahmlet", serif;
+  font-size: 22px;
+  font-weight: 600;
+  color: var(--ink);
+}
+
+.reading-tag {
+  font-size: 13px;
+  color: var(--sage);
+  font-weight: 500;
+  white-space: nowrap;
+}
+
+.reading-keyword {
+  margin: -4px 0 0;
+  font-size: 13.5px;
+  color: var(--gold);
+  font-weight: 500;
+  letter-spacing: 0.02em;
+}
+
+.reading-body {
+  margin: 0;
+  font-size: 15.5px;
+  line-height: 1.82;
+  color: var(--ink);
+  word-break: keep-all;
+  white-space: pre-line;
+}
+
+.reading-tip {
+  background: var(--sage-soft);
+  border-radius: 10px;
+  padding: 12px 14px;
+  font-size: 13.5px;
+  color: var(--ink);
+  word-break: keep-all;
+}
+
+.actions {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  margin-top: 4px;
+}
+
+@media (min-width: 500px) {
+  .actions { flex-direction: row; }
+}
+
+.btn {
+  appearance: none;
+  text-decoration: none;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 48px;
+  padding: 0 18px;
+  border-radius: 10px;
+  font-family: "Pretendard", sans-serif;
+  font-size: 14.5px;
+  font-weight: 600;
+  cursor: pointer;
+  flex: 1;
+  transition: transform 0.12s ease, opacity 0.2s ease;
+}
+
+.btn:active { transform: scale(0.98); }
+
+.btn-primary {
+  background: var(--sage);
+  color: #FAF8F4;
+  border: 1px solid var(--sage);
+}
+
+@media (prefers-color-scheme: dark) {
+  .btn-primary { color: #191B17; }
+}
+
+.btn-secondary {
+  background: transparent;
+  color: var(--ink);
+  border: 1px solid var(--line);
+}
+
+/* Recent draws */
+.history-box {
+  background: var(--surface);
+  -webkit-backdrop-filter: blur(8px);
+  backdrop-filter: blur(8px);
+  border: 1px solid var(--line-soft);
+  border-radius: 14px;
+  padding: 16px 18px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.history-box.hidden { display: none; }
+
+.history-title {
+  margin: 0;
+  font-size: 12.5px;
+  font-weight: 600;
+  color: var(--ink-muted);
+  letter-spacing: 0.04em;
+}
+
+.history-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+}
+
+.history-item {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 9px 0;
+  font-size: 14px;
+  border-top: 1px solid var(--line-soft);
+}
+
+.history-item:first-child { border-top: none; padding-top: 2px; }
+
+.history-date {
+  color: var(--ink-muted);
+  font-size: 13px;
+}
+
+.history-card {
+  font-family: "Hahmlet", serif;
+  font-weight: 500;
+  color: var(--ink);
+}
+
+.disclaimer {
+  margin: 2px 0 0;
+  text-align: center;
+  font-size: 12px;
+  color: var(--ink-muted);
+}
+
+.hidden { display: none; }
+</style>
+</head>
+<body>
+<div class="bg-layer" aria-hidden="true"></div>
+
+<main class="page">
+  <header class="masthead">
+    <h1 class="brand-mark">타로화단</h1>
+    <div class="gold-rule" aria-hidden="true"></div>
+    <div class="today-line" id="todayLine">오늘의 타로 한 장</div>
+    <p class="prompt-text">마음을 가볍게 비우고, 오늘 끌리는 카드 한 장을 골라 보세요.</p>
+  </header>
+
+  <nav class="topics" aria-label="질문 주제 선택">
+    <button type="button" class="topic-btn" data-topic="general" aria-pressed="true">전체 흐름</button>
+    <button type="button" class="topic-btn" data-topic="love" aria-pressed="false">연애·마음</button>
+    <button type="button" class="topic-btn" data-topic="work" aria-pressed="false">일·금전</button>
+  </nav>
+
+  <section class="spread" aria-label="카드 세 장 중 하나 선택" id="spread"></section>
+
+  <p class="empty-hint" id="emptyHint">세 장 중 마음이 가는 카드를 하나 눌러 보세요.</p>
+
+  <article class="reading-panel hidden" id="readingPanel" aria-live="polite">
+    <div class="reading-head">
+      <h2 class="reading-title" id="readingTitle">태양</h2>
+      <span class="reading-tag" id="readingTag">전체 흐름</span>
+    </div>
+    <p class="reading-keyword" id="readingKeyword"></p>
+    <p class="reading-body" id="readingBody"></p>
+    <div class="reading-tip" id="readingTip"></div>
+    <div class="actions">
+      <button type="button" class="btn btn-secondary" id="resetBtn">다른 질문으로 다시 뽑기</button>
+      <a class="btn btn-primary" href="https://www.instagram.com/miree.bom/" target="_blank" rel="noopener">1:1 상담 문의하기</a>
+    </div>
+  </article>
+
+  <section class="history-box hidden" id="historyBox" aria-label="최근 뽑은 카드">
+    <h3 class="history-title">최근 뽑은 카드</h3>
+    <ul class="history-list" id="historyList"></ul>
+  </section>
+
+  <p class="disclaimer">오늘의 카드는 하루를 가볍게 살펴보는 참고용이에요.</p>
+</main>
+
+<script>
+(function () {
+  "use strict";
+
+  var TOPIC_LABELS = {
+    general: "전체 흐름",
+    love: "연애·마음",
+    work: "일·금전"
+  };
+
+  var SLOT_ROMAN = ["I", "II", "III"];
+
+  var DECK = [
+    {
+      num: "0", name: "바보", kwShort: "가벼운 시작",
+      keyword: "가벼운 시작 · 호기심",
+      general: "너무 재고 따지기보다 가볍게 한 발 내딛어 보기 좋은 날이에요.\n오늘은 예상 못한 작은 변수가 오히려 기분 전환이 돼 줄 수 있어요.\n무거운 걱정 하나는 잠시 내려놓고 움직여 보세요.",
+      love: "편하게 웃고 대화하는 쪽으로 마음이 열려요.\n너무 깊게 생각하기보다 지금 드는 호감이나 가벼운 안부부터 챙겨 보세요.",
+      work: "익숙한 방식만 고집하지 말고 새로운 시도를 작게 해 보기 좋아요.\n처음부터 완벽하게 해내려 하지 않아도 충분히 괜찮아요.",
+      tip: "오늘 한마디: 안 가본 길로 조금만 돌아가 보는 것도 좋아요."
+    },
+    {
+      num: "I", name: "마법사", kwShort: "실행력 · 표현",
+      keyword: "실행력 · 표현",
+      general: "미뤄 둔 일이 있다면 오늘 바로 손대기 딱 좋은 흐름이에요.\n이미 필요한 건 내 안에 다 준비돼 있어요.\n말이나 행동으로 꺼내 놓으면 생각보다 술술 풀려요.",
+      love: "마음을 숨기기보다 가볍게 표현해 보세요.\n짧은 연락 한 통이나 칭찬 한마디가 분위기를 확 바꿔 줄 수 있어요.",
+      work: "아이디어를 정리하고 먼저 제안해 보기 좋아요.\n내 강점을 숨기지 말고 자연스럽게 보여 주세요.",
+      tip: "오늘 한마디: 미뤄 둔 답장이나 할 일 하나만 먼저 끝내 보세요."
+    },
+    {
+      num: "II", name: "여사제", kwShort: "차분한 직관",
+      keyword: "차분함 · 속마음",
+      general: "오늘은 바깥으로 서두르기보다 조용히 살펴보는 쪽이 맞아요.\n당장 답이 안 보여도 억지로 밀어붙이지 않아도 괜찮아요.\n잠깐 숨을 고르고 내 느낌을 믿어 보세요.",
+      love: "상대의 말보다 분위기와 태도가 더 많은 걸 보여 줘요.\n오늘 바로 결론 내리기보다 조금 지켜보는 편이 편해요.",
+      work: "중요한 계약이나 큰 결정은 한 번 더 확인하고 넘어가세요.\n꼼꼼하게 살피는 눈이 오늘의 큰 무기예요.",
+      tip: "오늘 한마디: 조용한 시간 10분만 내 마음을 정리해 보세요."
+    },
+    {
+      num: "III", name: "여황제", kwShort: "여유 · 따뜻함",
+      keyword: "여유 · 따뜻함",
+      general: "애쓰지 않아도 주변이 자연스럽게 따뜻해지는 날이에요.\n오늘은 나를 좀 아껴 주고 맛있는 걸 챙겨 먹기 딱 좋아요.\n편안한 마음이 좋은 소식을 부르기 쉬운 흐름이에요.",
+      love: "다정한 말투와 여유가 상대 마음을 편하게 해 줘요.\n사랑을 받으려 애쓰기보다 내 컨디션을 먼저 챙겨 보세요.",
+      work: "사람과의 관계 속에서 일이 부드럽게 이어져요.\n결과를 재촉하기보다 차분히 키워 가는 쪽이 잘 맞아요.",
+      tip: "오늘 한마디: 오늘 하루 나를 위한 작은 사치 하나쯤 괜찮아요."
+    },
+    {
+      num: "IV", name: "황제", kwShort: "안정 · 기준",
+      keyword: "안정 · 기준 세우기",
+      general: "오늘은 흔들리지 않고 내 기준대로 움직이면 마음이 편해져요.\n남 눈치 보느라 미룬 선 긋기를 가볍게 정리하기 좋아요.\n차분한 계획 하나가 하루를 든든하게 잡아 줘요.",
+      love: "감정에 휩쓸리기보다 내가 원하는 관계의 모습을 생각해 보세요.\n단단하고 솔직한 태도가 오히려 신뢰를 지켜 줘요.",
+      work: "우선순위를 딱 3개만 정해서 순서대로 처리해 보세요.\n책임감 있는 모습이 주변에 좋게 남는 날이에요.",
+      tip: "오늘 한마디: 오늘 꼭 지킬 나만의 선 하나만 정해 보세요."
+    },
+    {
+      num: "VI", name: "연인", kwShort: "마음의 선택",
+      keyword: "마음의 선택 · 호흡",
+      general: "마음이 가는 쪽과 현실적인 쪽 사이에서 고민이 생길 수 있어요.\n정답을 남에게서 찾기보다 내가 편한 선택이 뭔지 들여다보세요.\n누군가와 대화를 나누다 보면 생각이 의외로 빨리 정리돼요.",
+      love: "서로의 리듬이 잘 맞아 웃을 일이 생기기 좋은 날이에요.\n고민 중인 관계라면 솔직한 대화를 한 번 나눠 보세요.",
+      work: "혼자 끙끙대기보다 호흡이 잘 맞는 사람과 같이 해 보세요.\n작은 협업이 기대보다 좋은 결과를 데려올 수 있어요.",
+      tip: "오늘 한마디: 두 가지 중 진짜 웃음이 나는 쪽을 골라 보세요."
+    },
+    {
+      num: "VII", name: "전차", kwShort: "추진력 · 집중",
+      keyword: "추진력 · 집중",
+      general: "고민만 길어지던 일이 있다면 이제 앞으로 밀어 볼 때예요.\n중간에 딴생각만 줄이면 오늘 안에 꽤 멀리 갈 수 있어요.\n속도보다 방향만 잘 잡으면 충분해요.",
+      love: "망설이고만 있으면 타이밍이 스쳐 가기 쉬워요.\n부담스럽지 않은 선에서 먼저 다가가 보세요.",
+      work: "밀린 업무나 미뤄 둔 목표를 시원하게 밀어붙이기 좋은 날이에요.\n오늘 잡은 집중력이 다음 주를 편하게 해 줘요.",
+      tip: "오늘 한마디: 딱 한 가지만 정해서 끝까지 밀어 보세요."
+    },
+    {
+      num: "VIII", name: "힘", kwShort: "부드러운 힘",
+      keyword: "부드러운 단단함 · 인내",
+      general: "세게 부딪히기보다 부드럽게 감싸 안는 게 훨씬 잘 통하는 날이에요.\n조금 답답한 상황이 와도 크게 흥분하지 않으면 결국 내 쪽으로 흘러와요.\n지금까지 잘 버텨 온 나를 믿어도 좋아요.",
+      love: "재촉하기보다 한 발 물러서서 기다려 주는 여유가 빛나요.\n따뜻한 말 한마디가 굳어 있던 마음을 풀어 줘요.",
+      work: "급한 성격이 올라올 때 한 번만 숨 고르고 답해 보세요.\n차분한 대처가 문제를 조용하고 확실하게 정리해 줘요.",
+      tip: "오늘 한마디: 세게 말하기 전에 3초만 쉬어 가 보세요."
+    },
+    {
+      num: "IX", name: "은둔자", kwShort: "정리 · 휴식",
+      keyword: "정리 · 나만의 시간",
+      general: "사람 많은 곳보다 조용히 내 생각을 정리하는 시간이 힘이 되는 날이에요.\n억지로 텐션을 끌어올리려 하지 않아도 괜찮아요.\n잠깐 쉬어 가며 다음 걸음을 천천히 그려 보세요.",
+      love: "상대 마음만 헤아리느라 지친 건 아닌지 살펴보세요.\n오늘은 내 마음이 편한 거리를 유지하는 게 좋아요.",
+      work: "새 일을 벌이기보다 지금까지 해 둔 걸 점검하고 다듬기 좋아요.\n혼자 집중할 시간을 확보하면 성과가 깔끔하게 나와요.",
+      tip: "오늘 한마디: 알림을 잠깐 꺼 두고 쉬는 시간을 만들어 보세요."
+    },
+    {
+      num: "X", name: "운명의 수레바퀴", kwShort: "흐름 전환",
+      keyword: "흐름 전환 · 반전",
+      general: "갑자기 흐름이 바뀌거나 생각지 못한 소식이 들어올 수 있는 날이에요.\n내 뜻대로 안 움직이는 일은 억지로 붙잡지 않아도 괜찮아요.\n달라진 흐름을 가볍게 타면 오히려 좋은 기회로 이어져요.",
+      love: "우연한 연락이나 스쳐 가는 대화가 분위기를 바꿀 수 있어요.\n옛 생각에 매이기보다 새로 열리는 쪽을 바라보세요.",
+      work: "일정이나 계획에 작은 변동이 생길 수 있으니 여유를 좀 두세요.\n유연하게 받아들이는 사람이 오늘 제일 편해요.",
+      tip: "오늘 한마디: 바뀐 계획을 기회라고 가볍게 넘겨 보세요."
+    },
+    {
+      num: "XI", name: "정의", kwShort: "균형 · 현실",
+      keyword: "균형 · 현실 감각",
+      general: "감정보다는 사실과 균형을 챙기기 딱 좋은 날이에요.\n주고받은 만큼 깔끔하게 정리되는 흐름이 있어요.\n괜히 억울해지기 전에 조건이나 약속을 한번 차분히 확인해 보세요.",
+      love: "한쪽만 계속 맞추고 있진 않은지 돌아보세요.\n솔직하고 공평한 대화가 오래가는 사이를 만들어요.",
+      work: "계약, 비용, 서류 같은 건 꼼꼼히 따져 볼수록 이득이에요.\n들인 노력만큼 정당하게 평가받기 좋은 때예요.",
+      tip: "오늘 한마디: 애매한 약속은 오늘 깔끔하게 적어 두세요."
+    },
+    {
+      num: "XIV", name: "절제", kwShort: "편안한 조율",
+      keyword: "조율 · 편안한 속도",
+      general: "이것도 저것도 과하지 않게 딱 알맞은 선을 찾기 좋은 날이에요.\n서두르지 않고 천천히 섞어 가다 보면 마음이 편안해져요.\n컨디션과 일정 사이의 균형을 먼저 챙겨 보세요.",
+      love: "극단적인 결론보다 서로 맞춰 가는 과정이 어울려요.\n천천히 알아 가는 온도가 오늘 제일 예뻐요.",
+      work: "큰 변화보다 지금 하는 일을 안정적으로 이어 가는 데 힘쓰세요.\n주변과 조율할 일도 생각보다 매끄럽게 넘어가요.",
+      tip: "오늘 한마디: 따뜻한 물 한 잔 마시고 속도를 반 박자 늦춰 보세요."
+    },
+    {
+      num: "XVII", name: "별", kwShort: "희망 · 회복",
+      keyword: "희망 · 회복",
+      general: "마음이 한결 맑아지고 숨통이 트이는 기분이 드는 날이에요.\n당장 눈앞에 다 안 이뤄져도 방향은 분명히 괜찮게 가고 있어요.\n가벼운 기대 하나 품고 하루를 보내 보세요.",
+      love: "편안하게 미래 이야기를 꺼내기 좋은 분위기예요.\n지쳤던 마음이 다시 부드럽게 풀려 가는 흐름이에요.",
+      work: "앞으로 하고 싶은 일의 그림을 그려 보기 좋아요.\n작은 칭찬이나 긍정적인 반응이 큰 힘이 돼 줘요.",
+      tip: "오늘 한마디: 잘 풀릴 거라는 기분 좋은 상상을 해 보세요."
+    },
+    {
+      num: "XIX", name: "태양", kwShort: "환한 기운",
+      keyword: "환한 기운 · 자신감",
+      general: "오늘은 숨길 것 없이 환하고 밝은 에너지가 감도는 날이에요.\n그동안 애쓴 일이 있다면 기분 좋게 드러나기 쉬워요.\n있는 그대로 솔직하게 웃고 움직이면 충분해요.",
+      love: "둘 사이가 밝고 편해져서 함께 웃기 좋은 날이에요.\n고민이 있었다면 의외로 단순하고 좋게 풀릴 수 있어요.",
+      work: "마무리하거나 발표할 일이 있다면 오늘이 잘 맞아요.\n자신 있게 내 의견을 꺼내면 주변 반응도 따뜻해요.",
+      tip: "오늘 한마디: 햇볕 잘 드는 자리에서 기분 좋게 시작해 보세요."
+    },
+    {
+      num: "XX", name: "심판", kwShort: "반가운 소식",
+      keyword: "좋은 소식 · 다시 꺼내기",
+      general: "기다리던 답이나 정리할 일이 다시 수면 위로 올라오는 날이에요.\n지나간 일을 자책하기보다 배운 것만 챙겨서 다음으로 넘어가세요.\n마음먹고 움직이면 한 단계 가벼워질 수 있어요.",
+      love: "오래 남았던 마음을 털어내거나 다시 연락이 닿기 쉬운 때예요.\n과거를 그대로 반복하지 않고 달라진 태도를 보여 주세요.",
+      work: "보류됐던 제안이나 연락에서 다시 움직임이 올 수 있어요.\n결과를 기다린다면 차분하게 준비를 마쳐 두세요.",
+      tip: "오늘 한마디: 묵혀 둔 연락이나 고민 하나만 깔끔하게 매듭지어 보세요."
+    },
+    {
+      num: "XXI", name: "세계", kwShort: "마무리 · 완성",
+      keyword: "마무리 · 뿌듯함",
+      general: "하나의 긴 구간을 예쁘게 마무리하기 좋은 날이에요.\n완벽하지 않아도 여기까지 온 걸 스스로 인정해 주세요.\n정리가 끝나면 다음 문도 자연스럽게 열릴 거예요.",
+      love: "마음속 고민이 한결 정리되고 안정감을 느끼기 쉬워요.\n함께 쌓아 온 시간을 소중히 여기면 더 단단해져요.",
+      work: "진행하던 일에 깔끔한 마침표를 찍기 좋은 흐름이에요.\n끝난 일은 털어 내고 새 계획을 천천히 구상해 보세요.",
+      tip: "오늘 한마디: 오늘 하루도 잘 해냈다고 스스로 칭찬해 주세요."
+    }
+  ];
+
+  function getTodayKey() {
+    var d = new Date();
+    var y = d.getFullYear();
+    var m = String(d.getMonth() + 1).padStart(2, "0");
+    var day = String(d.getDate()).padStart(2, "0");
+    return y + "-" + m + "-" + day;
+  }
+
+  function formatKoreanDate(key) {
+    var p = key.split("-");
+    if (p.length !== 3) return key;
+    return Number(p[0]) + ". " + String(Number(p[1])).padStart(2, "0") + ". " + String(Number(p[2])).padStart(2, "0");
+  }
+
+  function formatShortDate(key) {
+    var p = key.split("-");
+    if (p.length !== 3) return key;
+    return Number(p[1]) + "/" + Number(p[2]);
+  }
+
+  function pickThree(seedOffset) {
+    var pool = DECK.slice();
+    var seed = 0;
+    var s = getTodayKey() + "-" + currentTopic + "-" + seedOffset;
+    for (var i = 0; i < s.length; i++) {
+      seed = (seed * 31 + s.charCodeAt(i)) >>> 0;
+    }
+    var out = [];
+    for (var k = 0; k < 3; k++) {
+      seed = (seed * 1664525 + 1013904223) >>> 0;
+      out.push(pool.splice(seed % pool.length, 1)[0]);
+    }
+    return out;
+  }
+
+  function storageGet(k) {
+    try { return localStorage.getItem(k); } catch (e) { return null; }
+  }
+  function storageSet(k, v) {
+    try { localStorage.setItem(k, v); } catch (e) {}
+  }
+
+  var todayLine = document.getElementById("todayLine");
+  var spreadEl = document.getElementById("spread");
+  var emptyHint = document.getElementById("emptyHint");
+  var readingPanel = document.getElementById("readingPanel");
+  var readingTitle = document.getElementById("readingTitle");
+  var readingTag = document.getElementById("readingTag");
+  var readingKeyword = document.getElementById("readingKeyword");
+  var readingBody = document.getElementById("readingBody");
+  var readingTip = document.getElementById("readingTip");
+  var resetBtn = document.getElementById("resetBtn");
+  var historyBox = document.getElementById("historyBox");
+  var historyList = document.getElementById("historyList");
+  var topicButtons = document.querySelectorAll(".topic-btn");
+
+  var todayKey = getTodayKey();
+  var currentTopic = "general";
+  var drawRound = 0;
+  var currentCards = [];
+  var pickedIndex = null;
+
+  todayLine.textContent = formatKoreanDate(todayKey) + " · 오늘의 타로";
+
+  function renderSpread() {
+    spreadEl.innerHTML = "";
+    currentCards.forEach(function (card, idx) {
+      var btn = document.createElement("button");
+      btn.type = "button";
+      btn.className = "card-slot";
+      btn.setAttribute("aria-label", (idx + 1) + "번 카드 선택");
+
+      if (pickedIndex !== null) {
+        if (idx === pickedIndex) btn.classList.add("flipped", "selected");
+        else btn.classList.add("dimmed");
+      }
+
+      btn.innerHTML =
+        '<div class="card-inner">' +
+          '<div class="card-face card-back">' +
+            '<span class="card-slot-num">' + SLOT_ROMAN[idx] + '</span>' +
+          '</div>' +
+          '<div class="card-face card-front">' +
+            '<span class="arcana-num">' + card.num + '</span>' +
+            '<span class="arcana-divider" aria-hidden="true"></span>' +
+            '<span class="arcana-title">' + card.name + '</span>' +
+            '<span class="arcana-kw">' + card.kwShort + '</span>' +
+          '</div>' +
+        '</div>';
+
+      btn.addEventListener("click", function () {
+        if (pickedIndex !== null) return;
+        selectCard(idx);
+      });
+
+      spreadEl.appendChild(btn);
+    });
+  }
+
+  function showReading(card, topic) {
+    readingTitle.textContent = card.num + ". " + card.name;
+    readingTag.textContent = TOPIC_LABELS[topic] || TOPIC_LABELS.general;
+    readingKeyword.textContent = card.keyword;
+    readingBody.textContent = card[topic] || card.general;
+    readingTip.textContent = card.tip;
+
+    emptyHint.classList.add("hidden");
+    readingPanel.classList.remove("hidden", "entering");
+    void readingPanel.offsetWidth;
+    readingPanel.classList.add("entering");
+  }
+
+  function selectCard(idx) {
+    pickedIndex = idx;
+    var card = currentCards[idx];
+
+    spreadEl.querySelectorAll(".card-slot").forEach(function (el, i) {
+      if (i === idx) el.classList.add("flipped", "selected");
+      else el.classList.add("dimmed");
+    });
+
+    storageSet("draw:" + todayKey, JSON.stringify({
+      name: card.name,
+      num: card.num,
+      topic: currentTopic,
+      slot: idx,
+      round: drawRound
+    }));
+
+    setTimeout(function () {
+      showReading(card, currentTopic);
+      renderHistory();
+    }, 340);
+  }
+
+  function renderHistory() {
+    var keys = [];
+    try {
+      for (var i = 0; i < localStorage.length; i++) {
+        var k = localStorage.key(i);
+        if (k && k.indexOf("draw:") === 0) keys.push(k);
+      }
+    } catch (e) {}
+
+    keys.sort().reverse();
+    keys = keys.slice(0, 5);
+
+    if (keys.length === 0) {
+      historyBox.classList.add("hidden");
+      return;
+    }
+
+    historyList.innerHTML = "";
+    keys.forEach(function (k) {
+      var raw = storageGet(k);
+      if (!raw) return;
+      try {
+        var entry = JSON.parse(raw);
+        var li = document.createElement("li");
+        li.className = "history-item";
+        var d = document.createElement("span");
+        d.className = "history-date";
+        d.textContent = formatShortDate(k.slice(5)) + " · " + (TOPIC_LABELS[entry.topic] || "전체 흐름");
+        var c = document.createElement("span");
+        c.className = "history-card";
+        c.textContent = entry.num + ". " + entry.name;
+        li.appendChild(d);
+        li.appendChild(c);
+        historyList.appendChild(li);
+      } catch (e) {}
+    });
+
+    historyBox.classList.remove("hidden");
+  }
+
+  function resetSpread(incrementRound) {
+    if (incrementRound) drawRound += 1;
+    pickedIndex = null;
+    currentCards = pickThree(drawRound);
+    readingPanel.classList.add("hidden");
+    emptyHint.classList.remove("hidden");
+    renderSpread();
+  }
+
+  topicButtons.forEach(function (btn) {
+    btn.addEventListener("click", function () {
+      var nextTopic = btn.getAttribute("data-topic");
+      if (nextTopic === currentTopic && pickedIndex === null) return;
+      currentTopic = nextTopic;
+      topicButtons.forEach(function (b) {
+        b.setAttribute("aria-pressed", String(b === btn));
+      });
+      if (pickedIndex !== null) showReading(currentCards[pickedIndex], currentTopic);
+      else resetSpread(false);
+    });
+  });
+
+  resetBtn.addEventListener("click", function () {
+    resetSpread(true);
+  });
+
+  var savedRaw = storageGet("draw:" + todayKey);
+  if (savedRaw) {
+    try {
+      var saved = JSON.parse(savedRaw);
+      if (saved && saved.topic && TOPIC_LABELS[saved.topic]) {
+        currentTopic = saved.topic;
+        topicButtons.forEach(function (b) {
+          b.setAttribute("aria-pressed", String(b.getAttribute("data-topic") === currentTopic));
+        });
+      }
+      drawRound = typeof saved.round === "number" ? saved.round : 0;
+      currentCards = pickThree(drawRound);
+      var matchIdx = currentCards.findIndex(function (c) { return c.name === saved.name; });
+      if (matchIdx >= 0) {
+        pickedIndex = matchIdx;
+        renderSpread();
+        showReading(currentCards[matchIdx], currentTopic);
+      } else {
+        resetSpread(false);
+      }
+    } catch (e) {
+      resetSpread(false);
+    }
+  } else {
+    resetSpread(false);
+  }
+
+  renderHistory();
+})();
+</script>
+</body>
+</html>
