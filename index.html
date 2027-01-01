@@ -79,27 +79,28 @@ body {
 
 .intro-chapter {
   width: 100%;
-  max-width: 340px;
-  padding: 18px 16px;
-  border-radius: 16px;
-  background: rgba(255, 255, 255, 0.72);
-  border: 1px solid #EAE0D2;
-  box-shadow: 0 6px 20px rgba(105, 86, 62, 0.06);
+  max-width: 360px;
+  padding: 20px 10px;
+  border-bottom: 1px solid rgba(229, 217, 199, 0.75);
+  background: transparent;
+  border-radius: 0;
+  box-shadow: none;
   animation: introFade 0.55s ease both;
 }
 
+.intro-chapter:last-child {
+  border-bottom: none;
+}
+
 .intro-chapter.first {
-  background: transparent;
-  border: none;
-  box-shadow: none;
-  padding: 6px 8px;
+  padding-top: 8px;
 }
 
 .intro-chapter p {
-  margin: 8px 0 0;
-  font-size: 14px;
+  margin: 10px 0 0;
+  font-size: 14.5px;
   color: var(--ink-muted);
-  line-height: 1.6;
+  line-height: 1.72;
   word-break: keep-all;
 }
 
@@ -1160,6 +1161,8 @@ body {
         <span class="intro-dot"></span>
         <span class="intro-dot"></span>
         <span class="intro-dot"></span>
+        <span class="intro-dot"></span>
+        <span class="intro-dot"></span>
       </div>
       <div class="intro-tap" id="introTap">화면을 눌러 계속 ↓</div>
     </div>
@@ -1825,24 +1828,34 @@ body {
 
   var INTRO_SCENES = [
     {
-      html: '지금 마음에 걸린 일,<br><span class="accent">진짜 이유</span>는 따로 있어요',
-      desc: "카드를 꺼내기 전, 잠시 숨을 고르고 생각해 보세요.",
+      html: '당신, 요즘 밤마다 같은 생각으로<br><span class="accent">잠 못 이루고</span> 있죠.',
+      desc: "겉으로는 괜찮은 척 웃어 넘겼지만, 사실 마음은 한참 전부터 멈춰 있었어요.",
       tap: "화면을 눌러 계속 ↓"
     },
     {
-      html: '괜찮은 척 넘겼던 순간,<br>사실은 <span class="accent">마음이 먼저</span> 알고 있었어요',
-      desc: "우리가 놓친 건 답이 아니라, 그날 지나쳤던 작은 신호일지도 몰라요.",
+      html: '늘 먼저 맞춰 주고,<br><span class="accent">내가 좀 더 참으면</span> 될 거라 믿었잖아요.',
+      desc: "그런데 돌아온 건 편안함이 아니라, '나만 왜 이렇지' 하는 답답함이었어요.",
       tap: "화면을 눌러 계속 ↓"
     },
     {
-      html: '타로화단의 78장 꽃 덱은<br><span class="accent">지금과 다음 흐름</span>을 비춥니다',
-      desc: "좋은 말만 골라 드리지 않고, 카드에 나온 그대로 차분히 읽어 드려요.",
+      html: '그건 당신이 <span class="accent">부족해서가 아니에요.</span>',
+      desc: "지금까지 너무 애쓰며 버텨 온 탓에, 원래 열려 있던 흐름이 잠시 가려졌을 뿐이에요.",
       tap: "화면을 눌러 계속 ↓"
     },
     {
-      html: '이제 질문을 하나만 떠올리고,<br><span class="accent">첫 카드</span>를 만나 보세요',
-      desc: "가볍게 꺼낸 한 장이 오늘의 마음을 선명하게 정리해 줄 거예요.",
-      tap: "카드 뽑으러 가기 →"
+      html: '사람의 마음도, 일과 돈의 타이밍도<br>억지로 붙잡는다고 <span class="accent">열리지 않아요.</span>',
+      desc: "지금 놓아야 할 것과 조금 더 기다려야 할 것. 그 경계 하나만 알아도 판이 바뀝니다.",
+      tap: "화면을 눌러 계속 ↓"
+    },
+    {
+      html: '타로화단은 듣기 좋은 위로만<br><span class="accent">골라 주지 않아요.</span>',
+      desc: "78장의 꽃 덱 위에 떠오른 그대로 — 당신이 외면해 온 신호까지 솔직하게 비춰 드립니다.",
+      tap: "화면을 눌러 계속 ↓"
+    },
+    {
+      html: '이제 남들 눈치 말고,<br>오직 <span class="accent">당신 얘기만</span> 물어보세요.',
+      desc: "마음속 질문을 딱 하나만 떠올리고, 아래 카드를 만나 보세요.",
+      tap: "내 카드 뽑으러 가기 →"
     }
   ];
   var introStep = 0;
