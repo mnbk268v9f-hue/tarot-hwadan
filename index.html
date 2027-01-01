@@ -1139,8 +1139,8 @@ body {
 
   <!-- TAB 1: 카드 뽑기 -->
   <section id="tabDraw">
-    <!-- Step 0: Story Intro (Full-bleed dark cinematic prologue) -->
-    <div id="viewIntro" class="intro-screen" role="button" tabindex="0" aria-label="화면을 눌러 계속">
+    <!-- Step 0: Story Intro (disabled — open directly to bright setup) -->
+    <div id="viewIntro" class="intro-screen hidden" role="button" tabindex="0" aria-label="화면을 눌러 계속">
       <div class="intro-topbar">
         <span class="intro-brand">타로화단 · 비밀의 화원</span>
         <button type="button" class="intro-skip" id="skipIntroBtn">바로 뽑기</button>
@@ -1158,7 +1158,7 @@ body {
     </div>
 
     <!-- Step 1: Setup -->
-    <div id="viewSetup" class="hidden">
+    <div id="viewSetup">
       <header class="hero">
         <div class="hero-icon" aria-hidden="true">
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" width="32" height="32">
@@ -1899,8 +1899,7 @@ body {
   });
 
   resetIntroStack();
-  var _nav = document.querySelector(".bottom-nav");
-  if (_nav) _nav.classList.add("hidden");
+  showDrawView("viewSetup");
   document.getElementById("shuffleBtn").addEventListener("click", startShuffle);
   document.getElementById("againBtn").addEventListener("click", function () {
     showDrawView("viewSetup");
