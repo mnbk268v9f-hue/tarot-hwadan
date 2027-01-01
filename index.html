@@ -610,6 +610,79 @@ body {
   color: var(--gold-ink);
 }
 
+/* Deep reading teaser / conversion bridge */
+.teaser-box {
+  margin-top: 14px;
+  background: linear-gradient(180deg, #FFFDF8 0%, #F7F1E6 100%);
+  border: 1.5px solid #DECAA8;
+  border-radius: 18px;
+  padding: 20px 18px;
+  text-align: center;
+  box-shadow: 0 8px 22px rgba(105, 86, 62, 0.08);
+}
+
+.teaser-title {
+  margin: 0;
+  font-family: "Hahmlet", serif;
+  font-size: 16.5px;
+  font-weight: 600;
+  color: var(--ink);
+}
+
+.teaser-blur {
+  margin: 12px auto 10px;
+  max-width: 30ch;
+  font-size: 13.5px;
+  line-height: 1.65;
+  color: #5C5248;
+  filter: blur(4px);
+  user-select: none;
+  pointer-events: none;
+}
+
+.teaser-sub {
+  margin: 0 0 14px;
+  font-size: 13px;
+  color: var(--ink-muted);
+  line-height: 1.5;
+  word-break: keep-all;
+}
+
+.teaser-cta {
+  appearance: none;
+  width: 100%;
+  min-height: 50px;
+  border: none;
+  border-radius: 12px;
+  background: var(--sage);
+  color: #FFFFFF;
+  font-family: "Pretendard", sans-serif;
+  font-size: 14.5px;
+  font-weight: 700;
+  cursor: pointer;
+  box-shadow: 0 8px 18px rgba(90, 112, 85, 0.24);
+  transition: transform 0.12s ease, opacity 0.2s ease;
+}
+
+.teaser-cta:active { transform: scale(0.98); }
+
+.copy-toast {
+  margin-top: 8px;
+  font-size: 12.5px;
+  color: var(--sage);
+  font-weight: 600;
+  min-height: 18px;
+}
+
+.dm-link-sub {
+  display: inline-block;
+  margin-top: 4px;
+  font-size: 12.5px;
+  color: var(--gold);
+  text-decoration: underline;
+  font-weight: 600;
+}
+
 /* Encyclopedia (카드 도감) */
 .filter-row {
   display: flex;
@@ -868,9 +941,16 @@ body {
     <div id="viewResult" class="hidden">
       <div class="result-grid" id="resultGrid"></div>
       <div class="reading-list" id="readingList"></div>
+      <div class="teaser-box" id="teaserBox">
+        <h3 class="teaser-title">이 배열의 심화 해석은 1:1 상담에서 이어져요</h3>
+        <p class="teaser-blur" id="teaserBlur">이 카드 조합에서 가장 중요한 변화의 시기와 상대의 진짜 속마음, 지금 먼저 움직여야 할지 기다려야 할지의 답은…</p>
+        <p class="teaser-sub" id="teaserSub"><strong>언제쯤 풀릴지 · 진짜 속마음 · 내가 취할 행동</strong>까지<br>뽑으신 카드 그대로 타로화단에서 더 깊게 봐드려요.</p>
+        <button type="button" class="teaser-cta" id="copyAndDmBtn">뽑은 카드 복사하고 1:1 심화 상담 받기</button>
+        <div class="copy-toast" id="copyToast"></div>
+        <a class="dm-link-sub" href="https://www.instagram.com/miree.bom/" target="_blank" rel="noopener">타로화단 인스타(@miree.bom) 바로 열기 →</a>
+      </div>
       <div class="result-actions">
-        <button type="button" class="btn-soft" id="againBtn">다시 뽑기</button>
-        <a class="btn-gold-sm" href="https://www.instagram.com/miree.bom/" target="_blank" rel="noopener">1:1 상담 문의</a>
+        <button type="button" class="btn-soft" id="againBtn">다른 질문으로 다시 뽑기</button>
       </div>
       <p class="disclaimer">카드는 참고용이에요. 더 깊은 속마음·흐름은 타로화단 1:1 상담으로 이어 보세요.</p>
     </div>
@@ -1195,6 +1275,19 @@ body {
     }));
   }
 
+  var lastCopyText = "";
+
+  var TEASER_LINES = {
+    "연애": "상대가 지금 마음을 표현하지 못하는 진짜 이유와 두 사람 흐름이 바뀌는 시점은…",
+    "썸": "지금 이 사람 마음의 크기와, 내가 먼저 다가가도 될 타이밍은…",
+    "재회": "상대가 아직 남아 있는 감정의 정도와 다시 연락이 닿을 가능성·시기는…",
+    "속마음": "겉으론 숨기고 있는 상대의 진짜 속마음과 앞으로 태도가 변할 계기는…",
+    "일·사업": "지금 선택이 유리한지, 언제쯤 결과가 눈에 보이기 시작할지는…",
+    "금전": "돈 흐름이 풀리는 시기와 지금 꼭 피해야 할 선택은…",
+    "오늘의 운세": "이 카드 조합이 이번 주·이번 달로 이어질 때 나타나는 핵심 변화는…",
+    "기타": "내 상황에 딱 맞춰 풀었을 때 가장 주의할 점과 흐름이 열리는 시기는…"
+  };
+
   function renderResult() {
     var sp = getSpread();
     var picks = state.picked.map(function (idx) { return state.pool[idx]; });
@@ -1233,6 +1326,18 @@ body {
         '<p class="ri-text">' + (p.reversed ? rev : up) + '</p>';
       rl.appendChild(item);
     });
+
+    var tb = document.getElementById("teaserBlur");
+    if (tb) tb.textContent = TEASER_LINES[state.topic] || TEASER_LINES["기타"];
+    var ct = document.getElementById("copyToast");
+    if (ct) ct.textContent = "";
+
+    var cardListTxt = picks.map(function (p, i) {
+      return sp.slots[i] + ": " + p.card[2] + (p.reversed ? "(역방향)" : "(정방향)");
+    }).join(" / ");
+    lastCopyText = "[타로화단 심화 상담 문의]\n분야: " + state.topic + " (" + sp.name + ")\n" +
+      (state.question ? ("질문: " + state.question + "\n") : "") +
+      "뽑은 카드: " + cardListTxt;
 
     showDrawView("viewResult");
   }
@@ -1344,6 +1449,25 @@ body {
     state.allowRev = !state.allowRev;
     this.classList.toggle("checked", state.allowRev);
     this.setAttribute("aria-checked", String(state.allowRev));
+  });
+
+  document.getElementById("copyAndDmBtn").addEventListener("click", function () {
+    var toast = document.getElementById("copyToast");
+    var copyDone = function () {
+      toast.textContent = "뽑은 카드 복사 완료! 아래 인스타 DM에 그대로 붙여 넣어 주세요.";
+    };
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(lastCopyText).then(copyDone).catch(function () {
+        toast.textContent = "아래 인스타 DM 링크에서 뽑은 카드를 말씀해 주세요!";
+      });
+    } else {
+      var ta = document.createElement("textarea");
+      ta.value = lastCopyText;
+      document.body.appendChild(ta);
+      ta.select();
+      try { document.execCommand("copy"); copyDone(); } catch (e) { toast.textContent = "아래 인스타 DM 링크에서 뽑은 카드를 말씀해 주세요!"; }
+      document.body.removeChild(ta);
+    }
   });
 
   document.getElementById("shuffleBtn").addEventListener("click", startShuffle);
