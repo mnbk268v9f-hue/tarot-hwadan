@@ -7,18 +7,19 @@
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:wght@500&family=Hahmlet:wght@400;500;600&display=swap"><link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard/dist/web/static/pretendard.css">
 <style>
 :root {
-  --bg: #1E1824;
-  --bg-top: #261E2E;
-  --card: #2A2233;
-  --card-hover: #33293E;
-  --border: #433752;
-  --gold: #DAB668;
-  --gold-soft: rgba(218, 182, 104, 0.16);
-  --gold-ink: #1F1924;
-  --ink: #F5F0EA;
-  --ink-muted: #B6AABF;
-  --rev: #E8969F;
-  --nav-bg: rgba(28, 22, 34, 0.96);
+  --bg: #FAF6F0;
+  --bg-top: #FDFBF7;
+  --card: #FFFFFF;
+  --card-hover: #F7F1E7;
+  --border: #E5D9C7;
+  --gold: #B89352;
+  --gold-soft: rgba(184, 147, 82, 0.14);
+  --gold-ink: #FFFFFF;
+  --sage: #5A7055;
+  --ink: #2C2722;
+  --ink-muted: #6C6259;
+  --rev: #BA6670;
+  --nav-bg: rgba(255, 252, 248, 0.94);
   --radius: 16px;
 }
 
@@ -38,7 +39,10 @@ html, body {
 }
 
 body {
-  background: radial-gradient(ellipse 90% 45% at 50% 0%, #2D2337 0%, var(--bg) 60%);
+  background:
+    radial-gradient(ellipse 85% 42% at 15% 0%, rgba(244, 219, 218, 0.45) 0%, transparent 60%),
+    radial-gradient(ellipse 80% 40% at 88% 4%, rgba(218, 228, 212, 0.45) 0%, transparent 58%),
+    var(--bg);
 }
 
 .app {
@@ -116,6 +120,7 @@ body {
   color: var(--ink);
   cursor: pointer;
   min-height: 88px;
+  box-shadow: 0 4px 14px rgba(105, 86, 62, 0.05);
   transition: border-color 0.2s ease, background-color 0.2s ease, transform 0.12s ease;
 }
 
@@ -123,8 +128,8 @@ body {
 
 .spread-card.active {
   border-color: var(--gold);
-  background: #30263B;
-  box-shadow: 0 0 0 1px rgba(218, 182, 104, 0.25);
+  background: #FCF7ED;
+  box-shadow: 0 6px 18px rgba(184, 147, 82, 0.14);
 }
 
 .spread-name {
@@ -172,9 +177,9 @@ body {
 }
 
 .chip.active {
-  background: var(--gold);
-  border-color: var(--gold);
-  color: var(--gold-ink);
+  background: var(--sage);
+  border-color: var(--sage);
+  color: #FFFFFF;
   font-weight: 700;
 }
 
@@ -191,7 +196,7 @@ body {
   outline: none;
 }
 
-.q-input::placeholder { color: #8A7D96; }
+.q-input::placeholder { color: #9C9187; }
 .q-input:focus { border-color: var(--gold); }
 
 /* Reversed Toggle */
@@ -237,13 +242,13 @@ body {
   min-height: 54px;
   border: none;
   border-radius: 14px;
-  background: var(--gold);
-  color: var(--gold-ink);
+  background: linear-gradient(135deg, #C7A362 0%, #B48D4C 100%);
+  color: #FFFFFF;
   font-family: "Pretendard", sans-serif;
   font-size: 16px;
   font-weight: 700;
   cursor: pointer;
-  box-shadow: 0 10px 26px rgba(218, 182, 104, 0.22);
+  box-shadow: 0 10px 24px rgba(180, 141, 76, 0.26);
   transition: transform 0.12s ease, opacity 0.2s ease;
 }
 
@@ -393,14 +398,14 @@ body {
   width: 62px;
   height: 98px;
   border-radius: 10px;
-  border: 1.5px dashed #554865;
+  border: 1.5px dashed #CFC0AB;
   display: flex;
   align-items: center;
   justify-content: center;
   font-size: 18px;
   font-weight: 600;
-  color: #827591;
-  background: rgba(255, 255, 255, 0.02);
+  color: #9A8B78;
+  background: rgba(255, 255, 255, 0.72);
   overflow: hidden;
   transition: border-color 0.2s ease, transform 0.2s ease;
 }
@@ -486,7 +491,7 @@ body {
   justify-content: center;
 }
 
-.res-art.reversed::before {
+.res-art-unused {
   content: "";
   position: absolute;
   inset: 0;
@@ -558,9 +563,9 @@ body {
 
 .kw-pill {
   font-size: 12px;
-  color: var(--ink-muted);
-  background: rgba(255, 255, 255, 0.06);
-  border: 1px solid rgba(255, 255, 255, 0.08);
+  color: #5A5147;
+  background: #F4EEE5;
+  border: 1px solid #E8DEC8;
   padding: 3px 10px;
   border-radius: 999px;
 }
@@ -668,7 +673,9 @@ body {
   position: fixed;
   inset: 0;
   z-index: 40;
-  background: rgba(10, 7, 14, 0.76);
+  background: rgba(48, 39, 30, 0.45);
+  backdrop-filter: blur(4px);
+  -webkit-backdrop-filter: blur(4px);
   display: flex;
   align-items: center;
   justify-content: center;
@@ -678,7 +685,7 @@ body {
 .modal-card {
   width: 100%;
   max-width: 380px;
-  background: #271F30;
+  background: #FFFDF9;
   border: 1.5px solid var(--gold);
   border-radius: 20px;
   padding: 22px;
@@ -687,6 +694,7 @@ body {
   gap: 12px;
   max-height: 84vh;
   overflow-y: auto;
+  box-shadow: 0 24px 60px rgba(46, 38, 30, 0.22);
 }
 
 .modal-top {
@@ -758,7 +766,7 @@ body {
   background: var(--nav-bg);
   backdrop-filter: blur(12px);
   -webkit-backdrop-filter: blur(12px);
-  border-top: 1px solid #352B42;
+  border-top: 1px solid #EAE0D2;
   padding: 8px 12px calc(10px + env(safe-area-inset-bottom));
 }
 
@@ -892,7 +900,8 @@ body {
       </div>
       <button type="button" class="modal-close" id="mClose" aria-label="닫기">×</button>
     </div>
-    <div class="kw-row" id="mKw"></div>
+    <img id="mImg" src="" alt="" style="width:176px;aspect-ratio:5/8;object-fit:cover;border-radius:12px;border:1px solid rgba(218,182,104,0.55);margin:0 auto;display:block;">
+    <div class="kw-row" id="mKw" style="justify-content:center;"></div>
     <div>
       <div class="ri-pos" style="margin-bottom:4px;">정방향</div>
       <p class="ri-text" id="mUp"></p>
@@ -935,13 +944,24 @@ body {
 
   var TOPICS = ["연애", "썸", "재회", "속마음", "일·사업", "금전", "오늘의 운세", "기타"];
 
-  var ART_MAP = {
-    major: "art-earth.jpg",
-    cups: "art-water.jpg",
-    wands: "art-fire.jpg",
-    swords: "art-air.jpg",
-    pentacles: "art-earth.jpg"
-  };
+  var CARD_FILES = [
+    "00-fool.jpg","01-magician.jpg","02-high-priestess.jpg","03-empress.jpg","04-emperor.jpg","05-hierophant.jpg",
+    "06-lovers.jpg","07-chariot.jpg","08-strength.jpg","09-hermit.jpg","10-wheel-of-fortune.jpg","11-justice.jpg",
+    "12-hanged-man.jpg","13-death.jpg","14-temperance.jpg","15-devil.jpg","16-tower.jpg","17-star.jpg",
+    "18-moon.jpg","19-sun.jpg","20-judgement.jpg","21-world.jpg",
+    "cups-01-ace.jpg","cups-02.jpg","cups-03.jpg","cups-04.jpg","cups-05.jpg","cups-06.jpg","cups-07.jpg",
+    "cups-08.jpg","cups-09.jpg","cups-10.jpg","cups-11-page.jpg","cups-12-knight.jpg","cups-13-queen.jpg","cups-14-king.jpg",
+    "wands-01-ace.jpg","wands-02.jpg","wands-03.jpg","wands-04.jpg","wands-05.jpg","wands-06.jpg","wands-07.jpg",
+    "wands-08.jpg","wands-09.jpg","wands-10.jpg","wands-11-page.jpg","wands-12-knight.jpg","wands-13-queen.jpg","wands-14-king.jpg",
+    "swords-01-ace.jpg","swords-02.jpg","swords-03.jpg","swords-04.jpg","swords-05.jpg","swords-06.jpg","swords-07.jpg",
+    "swords-08.jpg","swords-09.jpg","swords-10.jpg","swords-11-page.jpg","swords-12-knight.jpg","swords-13-queen.jpg","swords-14-king.jpg",
+    "pentacles-01-ace.jpg","pentacles-02.jpg","pentacles-03.jpg","pentacles-04.jpg","pentacles-05.jpg","pentacles-06.jpg","pentacles-07.jpg",
+    "pentacles-08.jpg","pentacles-09.jpg","pentacles-10.jpg","pentacles-11-page.jpg","pentacles-12-knight.jpg","pentacles-13-queen.jpg","pentacles-14-king.jpg"
+  ];
+  function cardImg(c) {
+    var idx = DECK.indexOf(c);
+    return "cards/" + (CARD_FILES[idx] || "00-fool.jpg");
+  }
 
   // Full 78-card deck (22 Major + 14 Cups + 14 Wands + 14 Swords + 14 Pentacles)
   var DECK = [
@@ -1196,9 +1216,7 @@ body {
       cw.className = "res-card-wrap";
       cw.innerHTML =
         '<div class="res-pos">' + sp.slots[i] + '</div>' +
-        '<div class="res-art' + (p.reversed ? ' reversed' : '') + '" style="background-image:url(\'' + ART_MAP[suit] + '\')">' +
-          '<div class="res-art-badge">' + num + '<br>' + kr + '</div>' +
-        '</div>' +
+        '<img class="res-art" src="' + cardImg(c) + '" alt="' + kr + '" style="object-fit:cover;display:block;' + (p.reversed ? 'transform:rotate(180deg);' : '') + '">' +
         '<div class="res-name">' + kr + '</div>' +
         '<div class="res-orient' + (p.reversed ? ' rev' : '') + '">' + orientLabel + '</div>';
       rg.appendChild(cw);
@@ -1252,7 +1270,7 @@ body {
         btn.type = "button";
         btn.className = "dex-item";
         btn.innerHTML =
-          '<div class="dex-thumb" style="background-image:url(\'' + ART_MAP[c[0]] + '\')"><span>' + c[1] + '</span></div>' +
+          '<img class="dex-thumb" loading="lazy" src="' + cardImg(c) + '" alt="' + c[2] + '" style="object-fit:cover;display:block;">' +
           '<div class="dex-name">' + c[2] + '</div>';
         btn.addEventListener("click", function () { openModal(c); });
         dg.appendChild(btn);
@@ -1260,6 +1278,8 @@ body {
   }
 
   function openModal(c) {
+    document.getElementById("mImg").src = cardImg(c);
+    document.getElementById("mImg").alt = c[2];
     document.getElementById("mName").textContent = c[2];
     document.getElementById("mEn").textContent = c[3];
     document.getElementById("mKw").innerHTML = c[4].map(function (k) { return '<span class="kw-pill">' + k + '</span>'; }).join("");
