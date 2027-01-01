@@ -39,33 +39,13 @@ html, body {
 }
 
 body {
-  background: var(--bg);
-}
-
-/* Ambient sunlit linen curtain video background */
-.ambient-video {
-  position: fixed;
-  inset: 0;
-  width: 100%;
-  height: 100%;
-  object-fit: cover;
-  z-index: 0;
-  opacity: 0.42;
-  pointer-events: none;
-  filter: saturate(0.88) brightness(1.04);
-}
-
-.ambient-scrim {
-  position: fixed;
-  inset: 0;
-  z-index: 0;
-  pointer-events: none;
-  background: linear-gradient(180deg, rgba(250, 246, 240, 0.56) 0%, rgba(250, 246, 240, 0.42) 50%, rgba(250, 246, 240, 0.72) 100%);
+  background:
+    radial-gradient(ellipse 85% 42% at 15% 0%, rgba(244, 219, 218, 0.45) 0%, transparent 60%),
+    radial-gradient(ellipse 80% 40% at 88% 4%, rgba(218, 228, 212, 0.45) 0%, transparent 58%),
+    var(--bg);
 }
 
 .app {
-  position: relative;
-  z-index: 1;
   max-width: 520px;
   margin: 0 auto;
   min-height: 100vh;
@@ -74,141 +54,88 @@ body {
   flex-direction: column;
 }
 
-/* Story Intro Screen — serene bright Kinfolk editorial prologue */
+/* Story Intro Screen (prologue funnel) */
 .intro-screen {
-  position: fixed;
-  inset: 0;
-  z-index: 60;
-  overflow-y: auto;
-  -webkit-overflow-scrolling: touch;
+  flex: 1;
+  min-height: 76vh;
   display: flex;
   flex-direction: column;
   align-items: center;
-  justify-content: flex-start;
+  justify-content: center;
   text-align: center;
-  padding: calc(24px + env(safe-area-inset-top)) 26px calc(84px + env(safe-area-inset-bottom));
+  padding: 28px 18px 32px;
+  gap: 18px;
   cursor: pointer;
-  background:
-    radial-gradient(ellipse 85% 40% at 20% 0%, rgba(242, 224, 220, 0.36) 0%, transparent 62%),
-    radial-gradient(ellipse 80% 38% at 85% 6%, rgba(220, 230, 214, 0.38) 0%, transparent 58%),
-    #FAF6F0;
-  color: #24201C;
-}
-
-.intro-topbar {
-  width: 100%;
-  max-width: 420px;
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-  margin-bottom: 44px;
-}
-
-.intro-brand {
-  font-family: "Hahmlet", serif;
-  font-size: 13px;
-  letter-spacing: 0.12em;
-  color: #7B7064;
+  position: relative;
 }
 
 .intro-skip {
+  position: absolute;
+  top: 4px;
+  right: 0;
   appearance: none;
   background: transparent;
-  border: 1px solid #DFD4C4;
-  color: #6B6156;
+  border: 1px solid var(--border);
+  color: var(--ink-muted);
   border-radius: 999px;
   padding: 6px 14px;
-  font-size: 12px;
+  font-size: 12.5px;
   font-weight: 600;
   cursor: pointer;
 }
 
-.intro-stack {
-  width: 100%;
-  max-width: 390px;
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  gap: 34px;
-  margin-top: 4vh;
+.intro-eyebrow {
+  font-size: 12.5px;
+  letter-spacing: 0.14em;
+  color: var(--gold);
+  font-weight: 700;
 }
 
-.intro-chapter {
-  width: 100%;
-  padding: 6px 4px;
-  border: none;
-  background: transparent;
-  animation: introFade 0.6s ease both;
+.intro-card-preview {
+  width: 118px;
+  aspect-ratio: 5 / 8;
+  border-radius: 12px;
+  border: 1.5px solid rgba(184, 147, 82, 0.55);
+  box-shadow: 0 18px 38px rgba(105, 86, 62, 0.18);
+  background: #F7F1E7 url("card-back.jpg") center / cover no-repeat;
+  margin: 4px 0 6px;
 }
 
 .intro-headline {
   margin: 0;
   font-family: "Hahmlet", serif;
-  font-size: 26px;
-  font-weight: 500;
-  line-height: 1.48;
-  letter-spacing: -0.015em;
-  color: #24201C;
-  text-shadow: none;
+  font-size: 27px;
+  font-weight: 600;
+  line-height: 1.38;
+  color: var(--ink);
   word-break: keep-all;
 }
 
 .intro-headline .accent {
-  color: #526A4D;
-  font-weight: 600;
+  color: var(--rev);
 }
 
-.intro-chapter p {
-  margin: 12px 0 0;
+.intro-desc {
+  margin: -4px 0 0;
   font-size: 14.5px;
-  color: #6E6358;
-  line-height: 1.78;
-  text-shadow: none;
+  color: var(--ink-muted);
+  line-height: 1.6;
+  max-width: 28ch;
   word-break: keep-all;
 }
 
 .intro-tap {
-  margin-top: 38px;
-  font-size: 13px;
-  font-weight: 600;
-  color: #526A4D;
-  letter-spacing: 0.06em;
-  text-shadow: none;
-  animation: tapPulse 2.2s ease-in-out infinite;
-}
-
-.intro-dots {
-  display: flex;
-  gap: 7px;
-  margin-top: 22px;
-}
-
-.intro-dot {
-  width: 5px;
-  height: 5px;
-  border-radius: 50%;
-  background: #DFD5C7;
-  transition: width 0.25s ease, background-color 0.25s ease;
-}
-
-.intro-dot.active {
-  width: 18px;
-  border-radius: 999px;
-  background: #B89352;
-}
-
-.intro-fade {
-  animation: introFade 0.55s ease both;
+  margin-top: 14px;
+  font-size: 13.5px;
+  font-weight: 700;
+  color: var(--sage);
+  letter-spacing: 0.04em;
+  animation: tapPulse 2s ease-in-out infinite;
 }
 
 @keyframes tapPulse {
-  0%, 100% { opacity: 0.58; transform: translateY(0); }
+  0%, 100% { opacity: 0.55; transform: translateY(0); }
   50% { opacity: 1; transform: translateY(-2px); }
-}
-
-@keyframes introFade {
-  from { opacity: 0; transform: translateY(14px); }
-  to { opacity: 1; transform: translateY(0); }
 }
 
 .summary-selectable {
@@ -1155,32 +1082,22 @@ body {
 </style>
 </head>
 <body>
-<img class="ambient-video" src="curtain-bg.webp" alt="" aria-hidden="true">
-<div class="ambient-scrim" aria-hidden="true"></div>
 <div class="app">
 
   <!-- TAB 1: 카드 뽑기 -->
   <section id="tabDraw">
-    <!-- Step 0: Story Intro (disabled — open directly to bright setup) -->
-    <div id="viewIntro" class="intro-screen hidden" role="button" tabindex="0" aria-label="화면을 눌러 계속">
-      <div class="intro-topbar">
-        <span class="intro-brand">타로화단 · 비밀의 화원</span>
-        <button type="button" class="intro-skip" id="skipIntroBtn">바로 뽑기</button>
-      </div>
-      <div class="intro-stack" id="introStack"></div>
-      <div class="intro-dots" id="introDots" aria-hidden="true">
-        <span class="intro-dot active"></span>
-        <span class="intro-dot"></span>
-        <span class="intro-dot"></span>
-        <span class="intro-dot"></span>
-        <span class="intro-dot"></span>
-        <span class="intro-dot"></span>
-      </div>
-      <div class="intro-tap" id="introTap">화면을 눌러 계속 ↓</div>
+    <!-- Step 0: Story Intro (Prologue) -->
+    <div id="viewIntro" class="intro-screen" role="button" tabindex="0" aria-label="화면을 눌러 계속">
+      <button type="button" class="intro-skip" id="skipIntroBtn">바로 뽑기</button>
+      <div class="intro-eyebrow">TAROT GARDEN · 타로화단</div>
+      <div class="intro-card-preview" aria-hidden="true"></div>
+      <h1 class="intro-headline">지금 마음에 걸린 일,<br><span class="accent">진짜 이유</span>는 따로 있어요</h1>
+      <p class="intro-desc">타로화단 78장 오리지널 덱으로 지금 멈춰 선 흐름과 다가올 방향을 짚어 드립니다.</p>
+      <div class="intro-tap">화면을 눌러 계속 →</div>
     </div>
 
     <!-- Step 1: Setup -->
-    <div id="viewSetup">
+    <div id="viewSetup" class="hidden">
       <header class="hero">
         <div class="hero-icon" aria-hidden="true">
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" width="32" height="32">
@@ -1506,8 +1423,6 @@ body {
       var el = document.getElementById(v);
       if (el) el.classList.toggle("hidden", v !== id);
     });
-    var nav = document.querySelector(".bottom-nav");
-    if (nav) nav.classList.toggle("hidden", id === "viewIntro");
     window.scrollTo({ top: 0, behavior: "instant" });
   }
 
@@ -1840,88 +1755,13 @@ body {
     }
   });
 
-  var INTRO_SCENES = [
-    {
-      html: '당신, 요즘 밤마다 같은 생각으로<br><span class="accent">잠 못 이루고</span> 있죠.',
-      desc: "겉으로는 괜찮은 척 웃어 넘겼지만, 사실 마음은 한참 전부터 멈춰 있었어요.",
-      tap: "화면을 눌러 계속 ↓"
-    },
-    {
-      html: '늘 먼저 맞춰 주고,<br><span class="accent">내가 좀 더 참으면</span> 될 거라 믿었잖아요.',
-      desc: "그런데 돌아온 건 편안함이 아니라, '나만 왜 이렇지' 하는 답답함이었어요.",
-      tap: "화면을 눌러 계속 ↓"
-    },
-    {
-      html: '그건 당신이 <span class="accent">부족해서가 아니에요.</span>',
-      desc: "지금까지 너무 애쓰며 버텨 온 탓에, 원래 열려 있던 흐름이 잠시 가려졌을 뿐이에요.",
-      tap: "화면을 눌러 계속 ↓"
-    },
-    {
-      html: '사람의 마음도, 일과 돈의 타이밍도<br>억지로 붙잡는다고 <span class="accent">열리지 않아요.</span>',
-      desc: "지금 놓아야 할 것과 조금 더 기다려야 할 것. 그 경계 하나만 알아도 판이 바뀝니다.",
-      tap: "화면을 눌러 계속 ↓"
-    },
-    {
-      html: '타로화단은 듣기 좋은 위로만<br><span class="accent">골라 주지 않아요.</span>',
-      desc: "78장의 꽃 덱 위에 떠오른 그대로 — 당신이 외면해 온 신호까지 솔직하게 비춰 드립니다.",
-      tap: "화면을 눌러 계속 ↓"
-    },
-    {
-      html: '이제 남들 눈치 말고,<br>오직 <span class="accent">당신 얘기만</span> 물어보세요.',
-      desc: "마음속 질문을 딱 하나만 떠올리고, 아래 카드를 만나 보세요.",
-      tap: "내 카드 뽑으러 가기 →"
-    }
-  ];
-  var introStep = 0;
-
-  function appendIntroChapter(idx) {
-    var stack = document.getElementById("introStack");
-    if (!stack) return;
-    var s = INTRO_SCENES[idx];
-    var card = document.createElement("div");
-    card.className = "intro-chapter" + (idx === 0 ? " first" : "");
-    var hTag = idx === 0 ? "h1" : "h2";
-    card.innerHTML =
-      '<' + hTag + ' class="intro-headline" style="' + (idx === 0 ? "" : "font-size:21px;") + '">' + s.html + '</' + hTag + '>' +
-      '<p>' + s.desc + '</p>';
-    stack.appendChild(card);
-
-    var t = document.getElementById("introTap");
-    if (t) t.textContent = s.tap;
-    document.querySelectorAll("#introDots .intro-dot").forEach(function (dot, i) {
-      dot.classList.toggle("active", i === idx);
-    });
-    if (idx > 0) {
-      setTimeout(function () {
-        card.scrollIntoView({ behavior: "smooth", block: "center" });
-      }, 60);
-    }
-  }
-
-  function resetIntroStack() {
-    introStep = 0;
-    var stack = document.getElementById("introStack");
-    if (stack) stack.innerHTML = "";
-    appendIntroChapter(0);
-  }
-
   document.getElementById("viewIntro").addEventListener("click", function () {
-    if (introStep < INTRO_SCENES.length - 1) {
-      introStep++;
-      appendIntroChapter(introStep);
-    } else {
-      resetIntroStack();
-      showDrawView("viewSetup");
-    }
+    showDrawView("viewSetup");
   });
   document.getElementById("skipIntroBtn").addEventListener("click", function (e) {
     e.stopPropagation();
-    resetIntroStack();
     showDrawView("viewSetup");
   });
-
-  resetIntroStack();
-  showDrawView("viewSetup");
   document.getElementById("shuffleBtn").addEventListener("click", startShuffle);
   document.getElementById("againBtn").addEventListener("click", function () {
     showDrawView("viewSetup");
