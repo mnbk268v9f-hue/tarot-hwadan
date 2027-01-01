@@ -54,19 +54,53 @@ body {
   flex-direction: column;
 }
 
-/* Story Intro Screen (prologue funnel) */
+/* Story Intro Screen (prologue funnel - scroll down reveal) */
 .intro-screen {
   flex: 1;
   min-height: 76vh;
   display: flex;
   flex-direction: column;
   align-items: center;
-  justify-content: center;
+  justify-content: flex-start;
   text-align: center;
-  padding: 28px 18px 32px;
-  gap: 18px;
+  padding: 28px 18px 44px;
+  gap: 16px;
   cursor: pointer;
   position: relative;
+}
+
+.intro-stack {
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 20px;
+}
+
+.intro-chapter {
+  width: 100%;
+  max-width: 340px;
+  padding: 18px 16px;
+  border-radius: 16px;
+  background: rgba(255, 255, 255, 0.72);
+  border: 1px solid #EAE0D2;
+  box-shadow: 0 6px 20px rgba(105, 86, 62, 0.06);
+  animation: introFade 0.55s ease both;
+}
+
+.intro-chapter.first {
+  background: transparent;
+  border: none;
+  box-shadow: none;
+  padding: 6px 8px;
+}
+
+.intro-chapter p {
+  margin: 8px 0 0;
+  font-size: 14px;
+  color: var(--ink-muted);
+  line-height: 1.6;
+  word-break: keep-all;
 }
 
 .intro-skip {
@@ -1115,20 +1149,19 @@ body {
 
   <!-- TAB 1: 카드 뽑기 -->
   <section id="tabDraw">
-    <!-- Step 0: Story Intro (Prologue) -->
+    <!-- Step 0: Story Intro (Prologue - unfolds downward on tap) -->
     <div id="viewIntro" class="intro-screen" role="button" tabindex="0" aria-label="화면을 눌러 계속">
       <button type="button" class="intro-skip" id="skipIntroBtn">바로 뽑기</button>
       <div class="intro-eyebrow">TAROT GARDEN · 타로화단</div>
       <div class="intro-card-preview" aria-hidden="true"></div>
-      <h1 class="intro-headline" id="introHeadline">지금 마음에 걸린 일,<br><span class="accent">진짜 이유</span>는 따로 있어요</h1>
-      <p class="intro-desc" id="introDesc">카드를 꺼내기 전, 잠시 숨을 고르고 생각해 보세요.</p>
+      <div class="intro-stack" id="introStack"></div>
       <div class="intro-dots" id="introDots" aria-hidden="true">
         <span class="intro-dot active"></span>
         <span class="intro-dot"></span>
         <span class="intro-dot"></span>
         <span class="intro-dot"></span>
       </div>
-      <div class="intro-tap" id="introTap">화면을 눌러 계속 →</div>
+      <div class="intro-tap" id="introTap">화면을 눌러 계속 ↓</div>
     </div>
 
     <!-- Step 1: Setup -->
@@ -1794,17 +1827,17 @@ body {
     {
       html: '지금 마음에 걸린 일,<br><span class="accent">진짜 이유</span>는 따로 있어요',
       desc: "카드를 꺼내기 전, 잠시 숨을 고르고 생각해 보세요.",
-      tap: "화면을 눌러 계속 →"
+      tap: "화면을 눌러 계속 ↓"
     },
     {
       html: '괜찮은 척 넘겼던 순간,<br>사실은 <span class="accent">마음이 먼저</span> 알고 있었어요',
       desc: "우리가 놓친 건 답이 아니라, 그날 지나쳤던 작은 신호일지도 몰라요.",
-      tap: "화면을 눌러 계속 →"
+      tap: "화면을 눌러 계속 ↓"
     },
     {
       html: '타로화단의 78장 꽃 덱은<br><span class="accent">지금과 다음 흐름</span>을 비춥니다',
       desc: "좋은 말만 골라 드리지 않고, 카드에 나온 그대로 차분히 읽어 드려요.",
-      tap: "화면을 눌러 계속 →"
+      tap: "화면을 눌러 계속 ↓"
     },
     {
       html: '이제 질문을 하나만 떠올리고,<br><span class="accent">첫 카드</span>를 만나 보세요',
@@ -1814,46 +1847,53 @@ body {
   ];
   var introStep = 0;
 
-  function renderIntroScene() {
-    var s = INTRO_SCENES[introStep];
-    var h = document.getElementById("introHeadline");
-    var d = document.getElementById("introDesc");
+  function appendIntroChapter(idx) {
+    var stack = document.getElementById("introStack");
+    if (!stack) return;
+    var s = INTRO_SCENES[idx];
+    var card = document.createElement("div");
+    card.className = "intro-chapter" + (idx === 0 ? " first" : "");
+    var hTag = idx === 0 ? "h1" : "h2";
+    card.innerHTML =
+      '<' + hTag + ' class="intro-headline" style="' + (idx === 0 ? "" : "font-size:21px;") + '">' + s.html + '</' + hTag + '>' +
+      '<p>' + s.desc + '</p>';
+    stack.appendChild(card);
+
     var t = document.getElementById("introTap");
-    var dots = document.querySelectorAll("#introDots .intro-dot");
-    if (h) {
-      h.innerHTML = s.html;
-      h.classList.remove("intro-fade");
-      void h.offsetWidth;
-      h.classList.add("intro-fade");
-    }
-    if (d) {
-      d.textContent = s.desc;
-      d.classList.remove("intro-fade");
-      void d.offsetWidth;
-      d.classList.add("intro-fade");
-    }
     if (t) t.textContent = s.tap;
-    dots.forEach(function (dot, idx) {
-      dot.classList.toggle("active", idx === introStep);
+    document.querySelectorAll("#introDots .intro-dot").forEach(function (dot, i) {
+      dot.classList.toggle("active", i === idx);
     });
+    if (idx > 0) {
+      setTimeout(function () {
+        card.scrollIntoView({ behavior: "smooth", block: "center" });
+      }, 60);
+    }
+  }
+
+  function resetIntroStack() {
+    introStep = 0;
+    var stack = document.getElementById("introStack");
+    if (stack) stack.innerHTML = "";
+    appendIntroChapter(0);
   }
 
   document.getElementById("viewIntro").addEventListener("click", function () {
     if (introStep < INTRO_SCENES.length - 1) {
       introStep++;
-      renderIntroScene();
+      appendIntroChapter(introStep);
     } else {
-      introStep = 0;
-      renderIntroScene();
+      resetIntroStack();
       showDrawView("viewSetup");
     }
   });
   document.getElementById("skipIntroBtn").addEventListener("click", function (e) {
     e.stopPropagation();
-    introStep = 0;
-    renderIntroScene();
+    resetIntroStack();
     showDrawView("viewSetup");
   });
+
+  resetIntroStack();
   document.getElementById("shuffleBtn").addEventListener("click", startShuffle);
   document.getElementById("againBtn").addEventListener("click", function () {
     showDrawView("viewSetup");
