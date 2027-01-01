@@ -3,56 +3,23 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>타로화단 오늘의 한 장</title>
+<title>타로화단 타로 앱</title>
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:wght@500&family=Hahmlet:wght@400;500;600&display=swap"><link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard/dist/web/static/pretendard.css">
 <style>
-/*
- * Visual concept exploration (3 distinct objects, no two alike):
- * 1) Dark purple velvet cloth with brass candlesticks and star charts (fortune-teller cliché).
- * 2) Sun-bleached wooden beach cabana menu board with painted numbers.
- * 3) Real sunlit pale travertine marble tabletop with actual textured ivory cotton-paper tarot cards,
- *    matte champagne-gold hairline frames, and delicate pressed sage-green botanical prints.
- *
- * Chosen: #3 — matches 타로화단's exact 2030 editorial photography mood (bg.jpg, card-back.jpg, card-front.jpg).
- * Ground: full-bleed travertine stone photograph bathed in morning window shadows.
- * Dark mode: same stone table with lights softly dimmed.
- * Layout: airy Seoul boutique gallery — serif masthead, minimal underline tabs, 3 tactile cotton cards
- * resting on stone, then one quiet frosted cotton reading sheet beneath when a card turns.
- */
-
 :root {
-  --bg-fallback: #EFEAE1;
-  --surface: rgba(251, 249, 244, 0.88);
-  --surface-solid: #FBF9F4;
-  --line: rgba(176, 152, 108, 0.42);
-  --line-soft: rgba(41, 38, 34, 0.10);
-  --ink: #292520;
-  --ink-muted: #5F584E;
-  --sage: #4F614B;
-  --sage-soft: rgba(79, 97, 75, 0.10);
-  --gold: #9E8559;
-  --shadow-card: 0 18px 34px rgba(46, 38, 28, 0.16), 0 4px 10px rgba(46, 38, 28, 0.08);
-  --shadow-panel: 0 16px 40px rgba(46, 38, 28, 0.10);
-  --scrim: rgba(248, 244, 236, 0.24);
-  --radius: 12px;
-}
-
-@media (prefers-color-scheme: dark) {
-  :root {
-    --bg-fallback: #1B1916;
-    --surface: rgba(34, 31, 27, 0.88);
-    --surface-solid: #26231E;
-    --line: rgba(204, 180, 134, 0.34);
-    --line-soft: rgba(239, 234, 224, 0.12);
-    --ink: #F2ECE1;
-    --ink-muted: #BDB5A7;
-    --sage: #A2B89B;
-    --sage-soft: rgba(162, 184, 155, 0.14);
-    --gold: #CDB384;
-    --shadow-card: 0 20px 38px rgba(0, 0, 0, 0.48), 0 6px 14px rgba(0, 0, 0, 0.28);
-    --shadow-panel: 0 18px 44px rgba(0, 0, 0, 0.42);
-    --scrim: rgba(20, 18, 15, 0.68);
-  }
+  --bg: #1E1824;
+  --bg-top: #261E2E;
+  --card: #2A2233;
+  --card-hover: #33293E;
+  --border: #433752;
+  --gold: #DAB668;
+  --gold-soft: rgba(218, 182, 104, 0.16);
+  --gold-ink: #1F1924;
+  --ink: #F5F0EA;
+  --ink-muted: #B6AABF;
+  --rev: #E8969F;
+  --nav-bg: rgba(28, 22, 34, 0.96);
+  --radius: 16px;
 }
 
 * {
@@ -64,862 +31,1322 @@ html, body {
   margin: 0;
   padding: 0;
   min-height: 100%;
-  background: var(--bg-fallback);
+  background: var(--bg);
   color: var(--ink);
   font-family: "Pretendard", -apple-system, BlinkMacSystemFont, sans-serif;
-  line-height: 1.55;
+  line-height: 1.5;
 }
 
-/* Full-bleed travertine photo backdrop */
-.bg-layer {
-  position: fixed;
-  inset: 0;
-  z-index: 0;
-  background: var(--bg-fallback) url("bg.jpg") center / cover no-repeat;
-  pointer-events: none;
+body {
+  background: radial-gradient(ellipse 90% 45% at 50% 0%, #2D2337 0%, var(--bg) 60%);
 }
 
-.bg-layer::after {
-  content: "";
-  position: absolute;
-  inset: 0;
-  background: var(--scrim);
-}
-
-.page {
-  position: relative;
-  z-index: 1;
-  width: 100%;
-  max-width: 680px;
+.app {
+  max-width: 520px;
   margin: 0 auto;
-  padding: 36px 20px calc(44px + env(safe-area-inset-bottom));
+  min-height: 100vh;
+  padding: 20px 18px calc(92px + env(safe-area-inset-bottom));
   display: flex;
   flex-direction: column;
+}
+
+/* Header / Intro */
+.hero {
+  text-align: center;
+  padding: 14px 4px 20px;
+}
+
+.hero-icon {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 34px;
+  height: 34px;
+  color: #9BB094;
+  margin-bottom: 10px;
+}
+
+.hero-title {
+  margin: 0;
+  font-family: "Hahmlet", serif;
+  font-size: 28px;
+  font-weight: 600;
+  line-height: 1.32;
+  letter-spacing: -0.01em;
+  word-break: keep-all;
+}
+
+.hero-sub {
+  margin: 10px 0 0;
+  font-size: 13.5px;
+  color: var(--ink-muted);
+  word-break: keep-all;
+}
+
+.section-label {
+  margin: 22px 0 12px;
+  font-family: "Hahmlet", serif;
+  font-size: 17px;
+  font-weight: 600;
+  color: var(--ink);
+}
+
+.section-label small {
+  font-family: "Pretendard", sans-serif;
+  font-size: 12.5px;
+  font-weight: 400;
+  color: var(--ink-muted);
+  margin-left: 6px;
+}
+
+/* 4 Spread Cards */
+.spread-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 10px;
+}
+
+.spread-card {
+  appearance: none;
+  text-align: left;
+  background: var(--card);
+  border: 1.5px solid var(--border);
+  border-radius: var(--radius);
+  padding: 15px 14px;
+  color: var(--ink);
+  cursor: pointer;
+  min-height: 88px;
+  transition: border-color 0.2s ease, background-color 0.2s ease, transform 0.12s ease;
+}
+
+.spread-card:active { transform: scale(0.98); }
+
+.spread-card.active {
+  border-color: var(--gold);
+  background: #30263B;
+  box-shadow: 0 0 0 1px rgba(218, 182, 104, 0.25);
+}
+
+.spread-name {
+  font-size: 16px;
+  font-weight: 700;
+  display: flex;
+  align-items: baseline;
+  gap: 6px;
+}
+
+.spread-count {
+  font-size: 12.5px;
+  font-weight: 500;
+  color: var(--ink-muted);
+}
+
+.spread-desc {
+  margin: 6px 0 0;
+  font-size: 12.5px;
+  color: var(--ink-muted);
+  line-height: 1.4;
+  word-break: keep-all;
+}
+
+/* Topic Chips */
+.chip-wrap {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.chip {
+  appearance: none;
+  background: var(--card);
+  border: 1px solid var(--border);
+  color: var(--ink);
+  border-radius: 999px;
+  padding: 0 16px;
+  min-height: 40px;
+  font-family: "Pretendard", sans-serif;
+  font-size: 14px;
+  font-weight: 500;
+  cursor: pointer;
+  transition: background-color 0.2s ease, border-color 0.2s ease, color 0.2s ease;
+}
+
+.chip.active {
+  background: var(--gold);
+  border-color: var(--gold);
+  color: var(--gold-ink);
+  font-weight: 700;
+}
+
+/* Question input */
+.q-input {
+  width: 100%;
+  background: var(--card);
+  border: 1.5px solid var(--border);
+  border-radius: 14px;
+  padding: 15px 16px;
+  color: var(--ink);
+  font-family: "Pretendard", sans-serif;
+  font-size: 14.5px;
+  outline: none;
+}
+
+.q-input::placeholder { color: #8A7D96; }
+.q-input:focus { border-color: var(--gold); }
+
+/* Reversed Toggle */
+.toggle-row {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin-top: 18px;
+  cursor: pointer;
+  user-select: none;
+  min-height: 44px;
+}
+
+.toggle-box {
+  width: 24px;
+  height: 24px;
+  border-radius: 7px;
+  border: 1.5px solid var(--border);
+  background: var(--card);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  color: transparent;
+  transition: background-color 0.2s ease, border-color 0.2s ease;
+}
+
+.toggle-row.checked .toggle-box {
+  background: var(--gold);
+  border-color: var(--gold);
+  color: var(--gold-ink);
+}
+
+.toggle-label {
+  font-size: 14.5px;
+  color: var(--ink);
+}
+
+/* Primary gold button */
+.cta-gold {
+  appearance: none;
+  width: 100%;
+  margin-top: 20px;
+  min-height: 54px;
+  border: none;
+  border-radius: 14px;
+  background: var(--gold);
+  color: var(--gold-ink);
+  font-family: "Pretendard", sans-serif;
+  font-size: 16px;
+  font-weight: 700;
+  cursor: pointer;
+  box-shadow: 0 10px 26px rgba(218, 182, 104, 0.22);
+  transition: transform 0.12s ease, opacity 0.2s ease;
+}
+
+.cta-gold:active { transform: scale(0.985); }
+
+.brand-footer {
+  margin-top: 30px;
+  text-align: center;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 6px;
+}
+
+.brand-name {
+  font-size: 15.5px;
+  font-weight: 700;
+  color: var(--ink);
+}
+
+.brand-ig {
+  font-size: 13.5px;
+  color: var(--ink-muted);
+  text-decoration: none;
+}
+
+.cta-outline {
+  appearance: none;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  margin-top: 8px;
+  padding: 0 24px;
+  min-height: 44px;
+  border-radius: 999px;
+  border: 1.5px solid var(--gold);
+  background: transparent;
+  color: var(--gold);
+  font-family: "Pretendard", sans-serif;
+  font-size: 14px;
+  font-weight: 600;
+  text-decoration: none;
+  cursor: pointer;
+}
+
+.disclaimer {
+  margin: 18px 0 0;
+  text-align: center;
+  font-size: 12px;
+  color: #8C8098;
+  word-break: keep-all;
+}
+
+/* Screen 2: Shuffle animation */
+.shuffle-screen {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  padding: 60px 16px;
   gap: 24px;
 }
 
-/* Editorial Masthead */
-.masthead {
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  text-align: center;
-  gap: 8px;
-}
-
-.brand-mark {
-  font-family: "Hahmlet", serif;
-  font-size: 30px;
-  font-weight: 600;
-  letter-spacing: 0.12em;
-  color: var(--ink);
-  margin: 0;
-}
-
-.gold-rule {
-  width: 34px;
-  height: 1px;
-  background: var(--gold);
-  opacity: 0.85;
-  margin: 2px 0;
-}
-
-.today-line {
-  font-size: 13px;
-  letter-spacing: 0.08em;
-  color: var(--ink-muted);
-}
-
-.prompt-text {
-  margin: 8px 0 0;
-  font-family: "Hahmlet", serif;
-  font-size: 15.5px;
-  color: var(--ink);
-  word-break: keep-all;
-  max-width: 28ch;
-  line-height: 1.6;
-}
-
-/* Minimal underline tabs (boutique studio feel) */
-.topics {
-  display: flex;
-  justify-content: center;
-  gap: 22px;
-  border-bottom: 1px solid var(--line-soft);
-  padding: 0 4px;
-}
-
-.topic-btn {
-  appearance: none;
-  background: transparent;
-  border: none;
-  border-bottom: 2px solid transparent;
-  padding: 10px 4px 12px;
-  margin-bottom: -1px;
-  min-height: 44px;
-  font-family: "Pretendard", sans-serif;
-  font-size: 14.5px;
-  font-weight: 500;
-  color: var(--ink-muted);
-  cursor: pointer;
-  transition: color 0.2s ease, border-color 0.2s ease;
-}
-
-.topic-btn[aria-pressed="true"] {
-  color: var(--ink);
-  font-weight: 600;
-  border-bottom-color: var(--sage);
-}
-
-/* 3 real cotton-paper cards on travertine */
-.spread {
-  display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
-  gap: 12px;
-  padding: 10px 0 4px;
-}
-
-@media (min-width: 560px) {
-  .spread {
-    gap: 22px;
-    max-width: 560px;
-    width: 100%;
-    margin: 0 auto;
-  }
-}
-
-.card-slot {
-  appearance: none;
-  border: none;
-  padding: 0;
-  margin: 0;
-  background: transparent;
-  aspect-ratio: 5 / 8;
-  perspective: 1100px;
-  cursor: pointer;
-  min-width: 0;
-  transition: opacity 0.4s ease, transform 0.35s cubic-bezier(0.22, 1, 0.36, 1);
-}
-
-.card-slot:focus-visible {
-  outline: 2px solid var(--sage);
-  outline-offset: 5px;
-  border-radius: var(--radius);
-}
-
-.card-slot.dimmed {
-  opacity: 0.44;
-  transform: scale(0.94);
-}
-
-.card-slot.selected {
-  transform: translateY(-8px) scale(1.03);
-}
-
-.card-slot:not(.flipped):active .card-inner {
-  transform: scale(0.96);
-}
-
-.card-inner {
+.deck-stack {
   position: relative;
-  width: 100%;
-  height: 100%;
-  transform-style: preserve-3d;
-  transition: transform 0.78s cubic-bezier(0.22, 1, 0.36, 1);
+  width: 170px;
+  height: 274px;
 }
 
-.card-slot.flipped .card-inner {
-  transform: rotateY(180deg);
-}
-
-.card-face {
+.deck-layer {
   position: absolute;
   inset: 0;
-  backface-visibility: hidden;
-  -webkit-backface-visibility: hidden;
-  border-radius: var(--radius);
-  box-shadow: var(--shadow-card);
-  overflow: hidden;
+  border-radius: 14px;
+  background: #F4ECE6 url("card-back.jpg") center / cover no-repeat;
+  border: 1px solid rgba(218, 182, 104, 0.5);
+  box-shadow: 0 18px 36px rgba(0, 0, 0, 0.45);
 }
 
-/* Real generated cotton card back */
-.card-back {
-  background: #F4EFE4 url("card-back.jpg") center / cover no-repeat;
-  border: 1px solid rgba(158, 133, 89, 0.38);
-  display: flex;
-  align-items: flex-end;
-  justify-content: center;
-  padding-bottom: 10px;
+.deck-layer:nth-child(1) { animation: shuf1 0.9s ease-in-out infinite; }
+.deck-layer:nth-child(2) { animation: shuf2 0.9s ease-in-out infinite 0.15s; }
+.deck-layer:nth-child(3) { animation: shuf3 0.9s ease-in-out infinite 0.3s; }
+
+@keyframes shuf1 {
+  0%, 100% { transform: translateX(0) rotate(-1deg); }
+  50% { transform: translateX(-34px) rotate(-8deg); }
+}
+@keyframes shuf2 {
+  0%, 100% { transform: translateX(0) rotate(1deg); }
+  50% { transform: translateX(34px) rotate(7deg); }
+}
+@keyframes shuf3 {
+  0%, 100% { transform: translateY(0) scale(1); }
+  50% { transform: translateY(-10px) scale(1.03); }
 }
 
-.card-slot-num {
-  font-family: "Bodoni Moda", "Hahmlet", serif;
-  font-size: 12px;
-  letter-spacing: 0.16em;
-  color: #6E624E;
-  background: rgba(248, 244, 236, 0.82);
-  padding: 2px 9px;
-  border-radius: 999px;
-  border: 1px solid rgba(158, 133, 89, 0.28);
-}
-
-/* Real generated pressed-botanical cotton card front */
-.card-front {
-  transform: rotateY(180deg);
-  background: #F7F3EA url("card-front.jpg") center / cover no-repeat;
-  border: 1px solid rgba(158, 133, 89, 0.45);
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  justify-content: center;
-  padding: 14px 8px 34px;
-  text-align: center;
-  gap: 8px;
-}
-
-.arcana-num {
-  font-family: "Bodoni Moda", "Hahmlet", serif;
-  font-size: 15px;
-  font-weight: 500;
-  letter-spacing: 0.14em;
-  color: #8E7447;
-}
-
-.arcana-divider {
-  width: 18px;
-  height: 1px;
-  background: rgba(142, 116, 71, 0.55);
-}
-
-.arcana-title {
+.shuffle-title {
+  margin: 0;
   font-family: "Hahmlet", serif;
-  font-size: 15px;
+  font-size: 23px;
   font-weight: 600;
-  color: #292520;
-  word-break: keep-all;
-  line-height: 1.3;
 }
 
-.arcana-kw {
-  font-size: 10.5px;
-  color: #5A5349;
-  letter-spacing: 0.02em;
-  word-break: keep-all;
-}
-
-@media (min-width: 560px) {
-  .arcana-num { font-size: 18px; }
-  .arcana-title { font-size: 19px; }
-  .arcana-kw { font-size: 12px; }
-}
-
-.empty-hint {
-  text-align: center;
-  font-size: 13.5px;
+.shuffle-sub {
+  margin: -14px 0 0;
+  font-size: 14px;
   color: var(--ink-muted);
-  margin: 4px 0 0;
-  letter-spacing: 0.01em;
 }
 
-/* Frosted cotton reading sheet */
-.reading-panel {
-  background: var(--surface);
-  -webkit-backdrop-filter: blur(12px);
-  backdrop-filter: blur(12px);
-  border: 1px solid var(--line);
-  border-radius: 16px;
-  padding: 26px 22px 24px;
-  box-shadow: var(--shadow-panel);
-  display: flex;
-  flex-direction: column;
-  gap: 16px;
+/* Screen 3: Picker grid */
+.pick-head {
+  text-align: center;
+  padding: 6px 0 16px;
 }
 
-.reading-panel.hidden { display: none; }
-
-.reading-panel.entering {
-  animation: fadeSlide 0.45s cubic-bezier(0.22, 1, 0.36, 1) both;
-}
-
-@keyframes fadeSlide {
-  from { opacity: 0; transform: translateY(12px); }
-  to { opacity: 1; transform: translateY(0); }
-}
-
-.reading-head {
-  display: flex;
-  align-items: baseline;
-  justify-content: space-between;
-  gap: 12px;
-  border-bottom: 1px solid var(--line-soft);
-  padding-bottom: 12px;
-}
-
-.reading-title {
+.pick-title {
   margin: 0;
   font-family: "Hahmlet", serif;
   font-size: 22px;
   font-weight: 600;
-  color: var(--ink);
 }
 
-.reading-tag {
-  font-size: 13px;
-  color: var(--sage);
-  font-weight: 500;
+.pick-sub {
+  margin: 6px 0 0;
+  font-size: 13.5px;
+  color: var(--ink-muted);
+}
+
+.slots-row {
+  display: flex;
+  justify-content: center;
+  gap: 10px;
+  margin-bottom: 18px;
+  flex-wrap: wrap;
+}
+
+.slot-box {
+  width: 66px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 6px;
+}
+
+.slot-frame {
+  width: 62px;
+  height: 98px;
+  border-radius: 10px;
+  border: 1.5px dashed #554865;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 18px;
+  font-weight: 600;
+  color: #827591;
+  background: rgba(255, 255, 255, 0.02);
+  overflow: hidden;
+  transition: border-color 0.2s ease, transform 0.2s ease;
+}
+
+.slot-box.current .slot-frame {
+  border-color: var(--gold);
+  color: var(--gold);
+  box-shadow: 0 0 0 2px rgba(218, 182, 104, 0.16);
+}
+
+.slot-box.filled .slot-frame {
+  border-style: solid;
+  border-color: var(--gold);
+  background: url("card-back.jpg") center / cover no-repeat;
+  color: transparent;
+}
+
+.slot-label {
+  font-size: 11.5px;
+  color: var(--ink-muted);
+  text-align: center;
   white-space: nowrap;
 }
 
-.reading-keyword {
-  margin: -4px 0 0;
-  font-size: 13.5px;
+.pick-grid {
+  display: grid;
+  grid-template-columns: repeat(6, minmax(0, 1fr));
+  gap: 8px 6px;
+  padding: 6px 0;
+}
+
+.pick-card {
+  appearance: none;
+  border: 1px solid rgba(218, 182, 104, 0.45);
+  border-radius: 8px;
+  padding: 0;
+  aspect-ratio: 5 / 8;
+  background: #F4ECE6 url("card-back.jpg") center / cover no-repeat;
+  cursor: pointer;
+  box-shadow: 0 6px 14px rgba(0, 0, 0, 0.35);
+  transition: transform 0.2s ease, opacity 0.25s ease;
+}
+
+.pick-card:active { transform: translateY(-6px) scale(1.04) !important; }
+.pick-card.picked { opacity: 0.18; pointer-events: none; transform: scale(0.86) !important; }
+
+/* Screen 4: Result screen */
+.result-grid {
+  display: grid;
+  gap: 10px;
+  margin-bottom: 18px;
+}
+.result-grid.cols-1 { grid-template-columns: minmax(0, 190px); justify-content: center; }
+.result-grid.cols-3 { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+.result-grid.cols-5 { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+
+.res-card-wrap {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 6px;
+  text-align: center;
+}
+
+.res-pos {
+  font-size: 12px;
+  font-weight: 700;
   color: var(--gold);
-  font-weight: 500;
-  letter-spacing: 0.02em;
 }
 
-.reading-body {
-  margin: 0;
-  font-size: 15.5px;
-  line-height: 1.82;
-  color: var(--ink);
-  word-break: keep-all;
-  white-space: pre-line;
-}
-
-.reading-tip {
-  background: var(--sage-soft);
+.res-art {
+  width: 100%;
+  aspect-ratio: 5 / 8;
   border-radius: 10px;
-  padding: 12px 14px;
-  font-size: 13.5px;
-  color: var(--ink);
-  word-break: keep-all;
+  border: 1px solid rgba(218, 182, 104, 0.55);
+  overflow: hidden;
+  position: relative;
+  box-shadow: 0 10px 24px rgba(0, 0, 0, 0.42);
+  background-size: cover;
+  background-position: center;
+  display: flex;
+  align-items: center;
+  justify-content: center;
 }
 
-.actions {
+.res-art.reversed::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: inherit;
+  transform: rotate(180deg);
+}
+
+.res-art-badge {
+  position: relative;
+  z-index: 1;
+  background: rgba(25, 19, 30, 0.72);
+  backdrop-filter: blur(4px);
+  -webkit-backdrop-filter: blur(4px);
+  border: 1px solid rgba(218, 182, 104, 0.6);
+  color: #FAF5EC;
+  border-radius: 10px;
+  padding: 5px 8px;
+  font-family: "Hahmlet", serif;
+  font-size: 11px;
+  letter-spacing: 0.04em;
+  text-align: center;
+  line-height: 1.25;
+}
+
+.res-name {
+  font-size: 13.5px;
+  font-weight: 700;
+  color: var(--ink);
+}
+
+.res-orient {
+  font-size: 11.5px;
+  color: var(--ink-muted);
+}
+
+.res-orient.rev { color: var(--rev); }
+
+.reading-list {
   display: flex;
   flex-direction: column;
   gap: 10px;
-  margin-top: 4px;
 }
 
-@media (min-width: 500px) {
-  .actions { flex-direction: row; }
+.reading-item {
+  background: var(--card);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 16px;
 }
 
-.btn {
-  appearance: none;
-  text-decoration: none;
+.ri-head {
+  display: flex;
+  align-items: baseline;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin-bottom: 10px;
+}
+
+.ri-pos { font-size: 13.5px; font-weight: 700; color: var(--gold); }
+.ri-kr { font-size: 16px; font-weight: 700; color: var(--ink); }
+.ri-en { font-size: 12px; color: var(--ink-muted); letter-spacing: 0.03em; }
+
+.kw-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin-bottom: 10px;
+}
+
+.kw-pill {
+  font-size: 12px;
+  color: var(--ink-muted);
+  background: rgba(255, 255, 255, 0.06);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  padding: 3px 10px;
+  border-radius: 999px;
+}
+
+.ri-text {
+  margin: 0;
+  font-size: 14.5px;
+  color: var(--ink);
+  line-height: 1.62;
+  word-break: keep-all;
+}
+
+.result-actions {
+  display: flex;
+  gap: 10px;
+  margin-top: 16px;
+}
+
+.result-actions button,
+.result-actions a {
+  flex: 1;
+  min-height: 48px;
+  border-radius: 12px;
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  min-height: 48px;
-  padding: 0 18px;
-  border-radius: 10px;
-  font-family: "Pretendard", sans-serif;
-  font-size: 14.5px;
-  font-weight: 600;
+  font-size: 14px;
+  font-weight: 700;
+  text-decoration: none;
   cursor: pointer;
-  flex: 1;
-  transition: transform 0.12s ease, opacity 0.2s ease;
 }
 
-.btn:active { transform: scale(0.98); }
-
-.btn-primary {
-  background: var(--sage);
-  color: #FAF8F4;
-  border: 1px solid var(--sage);
-}
-
-@media (prefers-color-scheme: dark) {
-  .btn-primary { color: #191B17; }
-}
-
-.btn-secondary {
-  background: transparent;
+.btn-soft {
+  background: var(--card);
+  border: 1px solid var(--border);
   color: var(--ink);
-  border: 1px solid var(--line);
 }
 
-/* Recent draws */
-.history-box {
-  background: var(--surface);
-  -webkit-backdrop-filter: blur(8px);
-  backdrop-filter: blur(8px);
-  border: 1px solid var(--line-soft);
-  border-radius: 14px;
-  padding: 16px 18px;
+.btn-gold-sm {
+  background: var(--gold);
+  border: none;
+  color: var(--gold-ink);
+}
+
+/* Encyclopedia (카드 도감) */
+.filter-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 7px;
+  margin: 12px 0 16px;
+}
+
+.dex-grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 12px 8px;
+}
+
+.dex-item {
+  appearance: none;
+  background: transparent;
+  border: none;
+  padding: 0;
+  color: var(--ink);
+  text-align: center;
+  cursor: pointer;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.dex-thumb {
+  width: 100%;
+  aspect-ratio: 5 / 8;
+  border-radius: 9px;
+  border: 1px solid rgba(218, 182, 104, 0.45);
+  background-size: cover;
+  background-position: center;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 4px;
+}
+
+.dex-thumb span {
+  background: rgba(24, 18, 30, 0.72);
+  color: #FAF5EC;
+  border-radius: 6px;
+  padding: 2px 5px;
+  font-family: "Bodoni Moda", "Hahmlet", serif;
+  font-size: 11px;
+  border: 1px solid rgba(218, 182, 104, 0.45);
+}
+
+.dex-name {
+  font-size: 11.5px;
+  font-weight: 600;
+  color: var(--ink);
+  line-height: 1.25;
+  word-break: keep-all;
+}
+
+/* Modal for card detail */
+.modal-bg {
+  position: fixed;
+  inset: 0;
+  z-index: 40;
+  background: rgba(10, 7, 14, 0.76);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 20px;
+}
+
+.modal-card {
+  width: 100%;
+  max-width: 380px;
+  background: #271F30;
+  border: 1.5px solid var(--gold);
+  border-radius: 20px;
+  padding: 22px;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  max-height: 84vh;
+  overflow-y: auto;
+}
+
+.modal-top {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.modal-close {
+  appearance: none;
+  background: transparent;
+  border: none;
+  color: var(--ink-muted);
+  font-size: 22px;
+  width: 36px;
+  height: 36px;
+  cursor: pointer;
+}
+
+/* Journal (기록장) */
+.journal-list {
   display: flex;
   flex-direction: column;
   gap: 10px;
 }
 
-.history-box.hidden { display: none; }
-
-.history-title {
-  margin: 0;
-  font-size: 12.5px;
-  font-weight: 600;
-  color: var(--ink-muted);
-  letter-spacing: 0.04em;
-}
-
-.history-list {
-  list-style: none;
-  margin: 0;
-  padding: 0;
+.journal-item {
+  background: var(--card);
+  border: 1px solid var(--border);
+  border-radius: 14px;
+  padding: 14px 16px;
   display: flex;
   flex-direction: column;
+  gap: 6px;
 }
 
-.history-item {
+.j-meta {
   display: flex;
   justify-content: space-between;
-  align-items: center;
-  padding: 9px 0;
-  font-size: 14px;
-  border-top: 1px solid var(--line-soft);
-}
-
-.history-item:first-child { border-top: none; padding-top: 2px; }
-
-.history-date {
-  color: var(--ink-muted);
-  font-size: 13px;
-}
-
-.history-card {
-  font-family: "Hahmlet", serif;
-  font-weight: 500;
-  color: var(--ink);
-}
-
-.disclaimer {
-  margin: 2px 0 0;
-  text-align: center;
   font-size: 12px;
   color: var(--ink-muted);
 }
 
-.hidden { display: none; }
+.j-q {
+  font-size: 14px;
+  font-weight: 600;
+  color: var(--ink);
+}
+
+.j-cards {
+  font-size: 13px;
+  color: var(--gold);
+}
+
+.empty-state {
+  text-align: center;
+  padding: 48px 16px;
+  color: var(--ink-muted);
+  font-size: 14px;
+}
+
+/* Bottom Navigation */
+.bottom-nav {
+  position: fixed;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  z-index: 30;
+  background: var(--nav-bg);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  border-top: 1px solid #352B42;
+  padding: 8px 12px calc(10px + env(safe-area-inset-bottom));
+}
+
+.bottom-nav-inner {
+  max-width: 520px;
+  margin: 0 auto;
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+}
+
+.nav-btn {
+  appearance: none;
+  background: transparent;
+  border: none;
+  color: var(--ink-muted);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 4px;
+  min-height: 46px;
+  font-family: "Pretendard", sans-serif;
+  font-size: 12px;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.nav-btn svg { width: 21px; height: 21px; }
+.nav-btn.active { color: var(--gold); }
+
+.hidden { display: none !important; }
 </style>
 </head>
 <body>
-<div class="bg-layer" aria-hidden="true"></div>
+<div class="app">
 
-<main class="page">
-  <header class="masthead">
-    <h1 class="brand-mark">타로화단</h1>
-    <div class="gold-rule" aria-hidden="true"></div>
-    <div class="today-line" id="todayLine">오늘의 타로 한 장</div>
-    <p class="prompt-text">마음을 가볍게 비우고, 오늘 끌리는 카드 한 장을 골라 보세요.</p>
-  </header>
+  <!-- TAB 1: 카드 뽑기 -->
+  <section id="tabDraw">
+    <!-- Step 1: Setup -->
+    <div id="viewSetup">
+      <header class="hero">
+        <div class="hero-icon" aria-hidden="true">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" width="32" height="32">
+            <path d="M12 22V12"/>
+            <path d="M12 12c-4 0-7-2.5-7-6 3.5 0 7 2 7 6z"/>
+            <path d="M12 12c4 0 7-2.5 7-6-3.5 0-7 2-7 6z"/>
+            <circle cx="12" cy="6" r="2.2"/>
+          </svg>
+        </div>
+        <h1 class="hero-title">오늘은 어떤 마음이<br>궁금하세요?</h1>
+        <p class="hero-sub">타로화단 오리지널 78장 덱으로 카드에 나온 흐름을 읽어드려요.</p>
+      </header>
 
-  <nav class="topics" aria-label="질문 주제 선택">
-    <button type="button" class="topic-btn" data-topic="general" aria-pressed="true">전체 흐름</button>
-    <button type="button" class="topic-btn" data-topic="love" aria-pressed="false">연애·마음</button>
-    <button type="button" class="topic-btn" data-topic="work" aria-pressed="false">일·금전</button>
-  </nav>
+      <h2 class="section-label">어떻게 볼까요?</h2>
+      <div class="spread-grid" id="spreadGrid"></div>
 
-  <section class="spread" aria-label="카드 세 장 중 하나 선택" id="spread"></section>
+      <h2 class="section-label">궁금한 분야</h2>
+      <div class="chip-wrap" id="topicChips"></div>
 
-  <p class="empty-hint" id="emptyHint">세 장 중 마음이 가는 카드를 하나 눌러 보세요.</p>
+      <h2 class="section-label">질문<small>(안 적어도 돼요)</small></h2>
+      <input type="text" class="q-input" id="questionInput" placeholder="예) 그 사람은 저를 어떻게 생각하고 있을까요?" maxlength="120">
 
-  <article class="reading-panel hidden" id="readingPanel" aria-live="polite">
-    <div class="reading-head">
-      <h2 class="reading-title" id="readingTitle">태양</h2>
-      <span class="reading-tag" id="readingTag">전체 흐름</span>
+      <div class="toggle-row checked" id="revToggle" role="checkbox" aria-checked="true" tabindex="0">
+        <span class="toggle-box" aria-hidden="true">✓</span>
+        <span class="toggle-label">역방향 카드도 포함하기</span>
+      </div>
+
+      <button type="button" class="cta-gold" id="shuffleBtn">⇄ 카드 섞기</button>
+
+      <footer class="brand-footer">
+        <div class="brand-name">타로화단 🌿</div>
+        <a class="brand-ig" href="https://www.instagram.com/miree.bom/" target="_blank" rel="noopener">인스타그램 @miree.bom</a>
+        <a class="cta-outline" href="https://www.instagram.com/miree.bom/" target="_blank" rel="noopener">1:1 상담 문의하기</a>
+      </footer>
+      <p class="disclaimer">카드는 미래를 확정하는 게 아니라 지금 상황과 앞으로의 가능성을 살펴보는 참고용이에요.</p>
     </div>
-    <p class="reading-keyword" id="readingKeyword"></p>
-    <p class="reading-body" id="readingBody"></p>
-    <div class="reading-tip" id="readingTip"></div>
-    <div class="actions">
-      <button type="button" class="btn btn-secondary" id="resetBtn">다른 질문으로 다시 뽑기</button>
-      <a class="btn btn-primary" href="https://www.instagram.com/miree.bom/" target="_blank" rel="noopener">1:1 상담 문의하기</a>
-    </div>
-  </article>
 
-  <section class="history-box hidden" id="historyBox" aria-label="최근 뽑은 카드">
-    <h3 class="history-title">최근 뽑은 카드</h3>
-    <ul class="history-list" id="historyList"></ul>
+    <!-- Step 2: Shuffling -->
+    <div id="viewShuffle" class="shuffle-screen hidden">
+      <div class="deck-stack" aria-hidden="true">
+        <div class="deck-layer"></div>
+        <div class="deck-layer"></div>
+        <div class="deck-layer"></div>
+      </div>
+      <h2 class="shuffle-title">카드를 섞고 있어요</h2>
+      <p class="shuffle-sub">질문을 마음속으로 한 번 더 떠올려보세요.</p>
+    </div>
+
+    <!-- Step 3: Card Picker -->
+    <div id="viewPick" class="hidden">
+      <div class="pick-head">
+        <h2 class="pick-title">마음 가는 카드를 골라주세요</h2>
+        <p class="pick-sub" id="pickSub"></p>
+      </div>
+      <div class="slots-row" id="slotsRow"></div>
+      <div class="pick-grid" id="pickGrid"></div>
+    </div>
+
+    <!-- Step 4: Result -->
+    <div id="viewResult" class="hidden">
+      <div class="result-grid" id="resultGrid"></div>
+      <div class="reading-list" id="readingList"></div>
+      <div class="result-actions">
+        <button type="button" class="btn-soft" id="againBtn">다시 뽑기</button>
+        <a class="btn-gold-sm" href="https://www.instagram.com/miree.bom/" target="_blank" rel="noopener">1:1 상담 문의</a>
+      </div>
+      <p class="disclaimer">카드는 참고용이에요. 더 깊은 속마음·흐름은 타로화단 1:1 상담으로 이어 보세요.</p>
+    </div>
   </section>
 
-  <p class="disclaimer">오늘의 카드는 하루를 가볍게 살펴보는 참고용이에요.</p>
-</main>
+  <!-- TAB 2: 카드 도감 -->
+  <section id="tabDex" class="hidden">
+    <h1 class="section-label" style="margin-top:4px;font-size:22px;">카드 도감<small>78장</small></h1>
+    <div class="filter-row" id="dexFilters"></div>
+    <div class="dex-grid" id="dexGrid"></div>
+  </section>
+
+  <!-- TAB 3: 기록장 -->
+  <section id="tabJournal" class="hidden">
+    <h1 class="section-label" style="margin-top:4px;font-size:22px;">기록장</h1>
+    <div id="journalContainer"></div>
+  </section>
+</div>
+
+<!-- Detail modal -->
+<div id="cardModal" class="modal-bg hidden" role="dialog" aria-modal="true">
+  <div class="modal-card">
+    <div class="modal-top">
+      <div>
+        <div class="ri-kr" id="mName"></div>
+        <div class="ri-en" id="mEn"></div>
+      </div>
+      <button type="button" class="modal-close" id="mClose" aria-label="닫기">×</button>
+    </div>
+    <div class="kw-row" id="mKw"></div>
+    <div>
+      <div class="ri-pos" style="margin-bottom:4px;">정방향</div>
+      <p class="ri-text" id="mUp"></p>
+    </div>
+    <div>
+      <div class="ri-pos" style="color:var(--rev);margin-bottom:4px;">역방향</div>
+      <p class="ri-text" id="mRev"></p>
+    </div>
+  </div>
+</div>
+
+<!-- Bottom Navigation -->
+<nav class="bottom-nav" aria-label="주요 메뉴">
+  <div class="bottom-nav-inner">
+    <button type="button" class="nav-btn active" data-tab="draw">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l1.9 5.1L19 10l-5.1 1.9L12 17l-1.9-5.1L5 10l5.1-1.9z"/><path d="M19 17l.8 2.2L22 20l-2.2.8L19 23l-.8-2.2L16 20l2.2-.8z"/></svg>
+      <span>카드 뽑기</span>
+    </button>
+    <button type="button" class="nav-btn" data-tab="dex">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M2 5a2 2 0 0 1 2-2h6a2 2 0 0 1 2 2v15a2 2 0 0 0-2-2H2z"/><path d="M22 5a2 2 0 0 0-2-2h-6a2 2 0 0 0-2 2v15a2 2 0 0 1 2-2h8z"/></svg>
+      <span>카드 도감</span>
+    </button>
+    <button type="button" class="nav-btn" data-tab="journal">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>
+      <span>기록장</span>
+    </button>
+  </div>
+</nav>
 
 <script>
 (function () {
   "use strict";
 
-  var TOPIC_LABELS = {
-    general: "전체 흐름",
-    love: "연애·마음",
-    work: "일·금전"
-  };
-
-  var SLOT_ROMAN = ["I", "II", "III"];
-
-  var DECK = [
-    {
-      num: "0", name: "바보", kwShort: "가벼운 시작",
-      keyword: "가벼운 시작 · 호기심",
-      general: "너무 재고 따지기보다 가볍게 한 발 내딛어 보기 좋은 날이에요.\n오늘은 예상 못한 작은 변수가 오히려 기분 전환이 돼 줄 수 있어요.\n무거운 걱정 하나는 잠시 내려놓고 움직여 보세요.",
-      love: "편하게 웃고 대화하는 쪽으로 마음이 열려요.\n너무 깊게 생각하기보다 지금 드는 호감이나 가벼운 안부부터 챙겨 보세요.",
-      work: "익숙한 방식만 고집하지 말고 새로운 시도를 작게 해 보기 좋아요.\n처음부터 완벽하게 해내려 하지 않아도 충분히 괜찮아요.",
-      tip: "오늘 한마디: 안 가본 길로 조금만 돌아가 보는 것도 좋아요."
-    },
-    {
-      num: "I", name: "마법사", kwShort: "실행력 · 표현",
-      keyword: "실행력 · 표현",
-      general: "미뤄 둔 일이 있다면 오늘 바로 손대기 딱 좋은 흐름이에요.\n이미 필요한 건 내 안에 다 준비돼 있어요.\n말이나 행동으로 꺼내 놓으면 생각보다 술술 풀려요.",
-      love: "마음을 숨기기보다 가볍게 표현해 보세요.\n짧은 연락 한 통이나 칭찬 한마디가 분위기를 확 바꿔 줄 수 있어요.",
-      work: "아이디어를 정리하고 먼저 제안해 보기 좋아요.\n내 강점을 숨기지 말고 자연스럽게 보여 주세요.",
-      tip: "오늘 한마디: 미뤄 둔 답장이나 할 일 하나만 먼저 끝내 보세요."
-    },
-    {
-      num: "II", name: "여사제", kwShort: "차분한 직관",
-      keyword: "차분함 · 속마음",
-      general: "오늘은 바깥으로 서두르기보다 조용히 살펴보는 쪽이 맞아요.\n당장 답이 안 보여도 억지로 밀어붙이지 않아도 괜찮아요.\n잠깐 숨을 고르고 내 느낌을 믿어 보세요.",
-      love: "상대의 말보다 분위기와 태도가 더 많은 걸 보여 줘요.\n오늘 바로 결론 내리기보다 조금 지켜보는 편이 편해요.",
-      work: "중요한 계약이나 큰 결정은 한 번 더 확인하고 넘어가세요.\n꼼꼼하게 살피는 눈이 오늘의 큰 무기예요.",
-      tip: "오늘 한마디: 조용한 시간 10분만 내 마음을 정리해 보세요."
-    },
-    {
-      num: "III", name: "여황제", kwShort: "여유 · 따뜻함",
-      keyword: "여유 · 따뜻함",
-      general: "애쓰지 않아도 주변이 자연스럽게 따뜻해지는 날이에요.\n오늘은 나를 좀 아껴 주고 맛있는 걸 챙겨 먹기 딱 좋아요.\n편안한 마음이 좋은 소식을 부르기 쉬운 흐름이에요.",
-      love: "다정한 말투와 여유가 상대 마음을 편하게 해 줘요.\n사랑을 받으려 애쓰기보다 내 컨디션을 먼저 챙겨 보세요.",
-      work: "사람과의 관계 속에서 일이 부드럽게 이어져요.\n결과를 재촉하기보다 차분히 키워 가는 쪽이 잘 맞아요.",
-      tip: "오늘 한마디: 오늘 하루 나를 위한 작은 사치 하나쯤 괜찮아요."
-    },
-    {
-      num: "IV", name: "황제", kwShort: "안정 · 기준",
-      keyword: "안정 · 기준 세우기",
-      general: "오늘은 흔들리지 않고 내 기준대로 움직이면 마음이 편해져요.\n남 눈치 보느라 미룬 선 긋기를 가볍게 정리하기 좋아요.\n차분한 계획 하나가 하루를 든든하게 잡아 줘요.",
-      love: "감정에 휩쓸리기보다 내가 원하는 관계의 모습을 생각해 보세요.\n단단하고 솔직한 태도가 오히려 신뢰를 지켜 줘요.",
-      work: "우선순위를 딱 3개만 정해서 순서대로 처리해 보세요.\n책임감 있는 모습이 주변에 좋게 남는 날이에요.",
-      tip: "오늘 한마디: 오늘 꼭 지킬 나만의 선 하나만 정해 보세요."
-    },
-    {
-      num: "VI", name: "연인", kwShort: "마음의 선택",
-      keyword: "마음의 선택 · 호흡",
-      general: "마음이 가는 쪽과 현실적인 쪽 사이에서 고민이 생길 수 있어요.\n정답을 남에게서 찾기보다 내가 편한 선택이 뭔지 들여다보세요.\n누군가와 대화를 나누다 보면 생각이 의외로 빨리 정리돼요.",
-      love: "서로의 리듬이 잘 맞아 웃을 일이 생기기 좋은 날이에요.\n고민 중인 관계라면 솔직한 대화를 한 번 나눠 보세요.",
-      work: "혼자 끙끙대기보다 호흡이 잘 맞는 사람과 같이 해 보세요.\n작은 협업이 기대보다 좋은 결과를 데려올 수 있어요.",
-      tip: "오늘 한마디: 두 가지 중 진짜 웃음이 나는 쪽을 골라 보세요."
-    },
-    {
-      num: "VII", name: "전차", kwShort: "추진력 · 집중",
-      keyword: "추진력 · 집중",
-      general: "고민만 길어지던 일이 있다면 이제 앞으로 밀어 볼 때예요.\n중간에 딴생각만 줄이면 오늘 안에 꽤 멀리 갈 수 있어요.\n속도보다 방향만 잘 잡으면 충분해요.",
-      love: "망설이고만 있으면 타이밍이 스쳐 가기 쉬워요.\n부담스럽지 않은 선에서 먼저 다가가 보세요.",
-      work: "밀린 업무나 미뤄 둔 목표를 시원하게 밀어붙이기 좋은 날이에요.\n오늘 잡은 집중력이 다음 주를 편하게 해 줘요.",
-      tip: "오늘 한마디: 딱 한 가지만 정해서 끝까지 밀어 보세요."
-    },
-    {
-      num: "VIII", name: "힘", kwShort: "부드러운 힘",
-      keyword: "부드러운 단단함 · 인내",
-      general: "세게 부딪히기보다 부드럽게 감싸 안는 게 훨씬 잘 통하는 날이에요.\n조금 답답한 상황이 와도 크게 흥분하지 않으면 결국 내 쪽으로 흘러와요.\n지금까지 잘 버텨 온 나를 믿어도 좋아요.",
-      love: "재촉하기보다 한 발 물러서서 기다려 주는 여유가 빛나요.\n따뜻한 말 한마디가 굳어 있던 마음을 풀어 줘요.",
-      work: "급한 성격이 올라올 때 한 번만 숨 고르고 답해 보세요.\n차분한 대처가 문제를 조용하고 확실하게 정리해 줘요.",
-      tip: "오늘 한마디: 세게 말하기 전에 3초만 쉬어 가 보세요."
-    },
-    {
-      num: "IX", name: "은둔자", kwShort: "정리 · 휴식",
-      keyword: "정리 · 나만의 시간",
-      general: "사람 많은 곳보다 조용히 내 생각을 정리하는 시간이 힘이 되는 날이에요.\n억지로 텐션을 끌어올리려 하지 않아도 괜찮아요.\n잠깐 쉬어 가며 다음 걸음을 천천히 그려 보세요.",
-      love: "상대 마음만 헤아리느라 지친 건 아닌지 살펴보세요.\n오늘은 내 마음이 편한 거리를 유지하는 게 좋아요.",
-      work: "새 일을 벌이기보다 지금까지 해 둔 걸 점검하고 다듬기 좋아요.\n혼자 집중할 시간을 확보하면 성과가 깔끔하게 나와요.",
-      tip: "오늘 한마디: 알림을 잠깐 꺼 두고 쉬는 시간을 만들어 보세요."
-    },
-    {
-      num: "X", name: "운명의 수레바퀴", kwShort: "흐름 전환",
-      keyword: "흐름 전환 · 반전",
-      general: "갑자기 흐름이 바뀌거나 생각지 못한 소식이 들어올 수 있는 날이에요.\n내 뜻대로 안 움직이는 일은 억지로 붙잡지 않아도 괜찮아요.\n달라진 흐름을 가볍게 타면 오히려 좋은 기회로 이어져요.",
-      love: "우연한 연락이나 스쳐 가는 대화가 분위기를 바꿀 수 있어요.\n옛 생각에 매이기보다 새로 열리는 쪽을 바라보세요.",
-      work: "일정이나 계획에 작은 변동이 생길 수 있으니 여유를 좀 두세요.\n유연하게 받아들이는 사람이 오늘 제일 편해요.",
-      tip: "오늘 한마디: 바뀐 계획을 기회라고 가볍게 넘겨 보세요."
-    },
-    {
-      num: "XI", name: "정의", kwShort: "균형 · 현실",
-      keyword: "균형 · 현실 감각",
-      general: "감정보다는 사실과 균형을 챙기기 딱 좋은 날이에요.\n주고받은 만큼 깔끔하게 정리되는 흐름이 있어요.\n괜히 억울해지기 전에 조건이나 약속을 한번 차분히 확인해 보세요.",
-      love: "한쪽만 계속 맞추고 있진 않은지 돌아보세요.\n솔직하고 공평한 대화가 오래가는 사이를 만들어요.",
-      work: "계약, 비용, 서류 같은 건 꼼꼼히 따져 볼수록 이득이에요.\n들인 노력만큼 정당하게 평가받기 좋은 때예요.",
-      tip: "오늘 한마디: 애매한 약속은 오늘 깔끔하게 적어 두세요."
-    },
-    {
-      num: "XIV", name: "절제", kwShort: "편안한 조율",
-      keyword: "조율 · 편안한 속도",
-      general: "이것도 저것도 과하지 않게 딱 알맞은 선을 찾기 좋은 날이에요.\n서두르지 않고 천천히 섞어 가다 보면 마음이 편안해져요.\n컨디션과 일정 사이의 균형을 먼저 챙겨 보세요.",
-      love: "극단적인 결론보다 서로 맞춰 가는 과정이 어울려요.\n천천히 알아 가는 온도가 오늘 제일 예뻐요.",
-      work: "큰 변화보다 지금 하는 일을 안정적으로 이어 가는 데 힘쓰세요.\n주변과 조율할 일도 생각보다 매끄럽게 넘어가요.",
-      tip: "오늘 한마디: 따뜻한 물 한 잔 마시고 속도를 반 박자 늦춰 보세요."
-    },
-    {
-      num: "XVII", name: "별", kwShort: "희망 · 회복",
-      keyword: "희망 · 회복",
-      general: "마음이 한결 맑아지고 숨통이 트이는 기분이 드는 날이에요.\n당장 눈앞에 다 안 이뤄져도 방향은 분명히 괜찮게 가고 있어요.\n가벼운 기대 하나 품고 하루를 보내 보세요.",
-      love: "편안하게 미래 이야기를 꺼내기 좋은 분위기예요.\n지쳤던 마음이 다시 부드럽게 풀려 가는 흐름이에요.",
-      work: "앞으로 하고 싶은 일의 그림을 그려 보기 좋아요.\n작은 칭찬이나 긍정적인 반응이 큰 힘이 돼 줘요.",
-      tip: "오늘 한마디: 잘 풀릴 거라는 기분 좋은 상상을 해 보세요."
-    },
-    {
-      num: "XIX", name: "태양", kwShort: "환한 기운",
-      keyword: "환한 기운 · 자신감",
-      general: "오늘은 숨길 것 없이 환하고 밝은 에너지가 감도는 날이에요.\n그동안 애쓴 일이 있다면 기분 좋게 드러나기 쉬워요.\n있는 그대로 솔직하게 웃고 움직이면 충분해요.",
-      love: "둘 사이가 밝고 편해져서 함께 웃기 좋은 날이에요.\n고민이 있었다면 의외로 단순하고 좋게 풀릴 수 있어요.",
-      work: "마무리하거나 발표할 일이 있다면 오늘이 잘 맞아요.\n자신 있게 내 의견을 꺼내면 주변 반응도 따뜻해요.",
-      tip: "오늘 한마디: 햇볕 잘 드는 자리에서 기분 좋게 시작해 보세요."
-    },
-    {
-      num: "XX", name: "심판", kwShort: "반가운 소식",
-      keyword: "좋은 소식 · 다시 꺼내기",
-      general: "기다리던 답이나 정리할 일이 다시 수면 위로 올라오는 날이에요.\n지나간 일을 자책하기보다 배운 것만 챙겨서 다음으로 넘어가세요.\n마음먹고 움직이면 한 단계 가벼워질 수 있어요.",
-      love: "오래 남았던 마음을 털어내거나 다시 연락이 닿기 쉬운 때예요.\n과거를 그대로 반복하지 않고 달라진 태도를 보여 주세요.",
-      work: "보류됐던 제안이나 연락에서 다시 움직임이 올 수 있어요.\n결과를 기다린다면 차분하게 준비를 마쳐 두세요.",
-      tip: "오늘 한마디: 묵혀 둔 연락이나 고민 하나만 깔끔하게 매듭지어 보세요."
-    },
-    {
-      num: "XXI", name: "세계", kwShort: "마무리 · 완성",
-      keyword: "마무리 · 뿌듯함",
-      general: "하나의 긴 구간을 예쁘게 마무리하기 좋은 날이에요.\n완벽하지 않아도 여기까지 온 걸 스스로 인정해 주세요.\n정리가 끝나면 다음 문도 자연스럽게 열릴 거예요.",
-      love: "마음속 고민이 한결 정리되고 안정감을 느끼기 쉬워요.\n함께 쌓아 온 시간을 소중히 여기면 더 단단해져요.",
-      work: "진행하던 일에 깔끔한 마침표를 찍기 좋은 흐름이에요.\n끝난 일은 털어 내고 새 계획을 천천히 구상해 보세요.",
-      tip: "오늘 한마디: 오늘 하루도 잘 해냈다고 스스로 칭찬해 주세요."
-    }
+  var SPREADS = [
+    { id: "daily", name: "오늘의 카드", count: 1, desc: "하루를 여는 한 장", slots: ["오늘의 흐름"] },
+    { id: "three", name: "쓰리카드", count: 3, desc: "과거 · 현재 · 미래", slots: ["과거", "현재", "미래"] },
+    { id: "mind", name: "속마음", count: 3, desc: "상대의 마음 · 지금 상황 · 앞으로", slots: ["상대의 마음", "지금 상황", "앞으로의 흐름"] },
+    { id: "five", name: "다섯 장 흐름", count: 5, desc: "상황부터 결과까지 깊이 보기", slots: ["현재 상황", "숨은 마음", "조언", "주변 흐름", "결과"] }
   ];
 
-  function getTodayKey() {
-    var d = new Date();
-    var y = d.getFullYear();
-    var m = String(d.getMonth() + 1).padStart(2, "0");
-    var day = String(d.getDate()).padStart(2, "0");
-    return y + "-" + m + "-" + day;
+  var TOPICS = ["연애", "썸", "재회", "속마음", "일·사업", "금전", "오늘의 운세", "기타"];
+
+  var ART_MAP = {
+    major: "art-earth.jpg",
+    cups: "art-water.jpg",
+    wands: "art-fire.jpg",
+    swords: "art-air.jpg",
+    pentacles: "art-earth.jpg"
+  };
+
+  // Full 78-card deck (22 Major + 14 Cups + 14 Wands + 14 Swords + 14 Pentacles)
+  var DECK = [
+    // Major Arcana (22)
+    ["major","0","바보","THE FOOL",["시작","자유","모험"],"가볍게 첫발을 내딛어 보기 좋은 흐름이에요.","너무 서두르거나 계획 없이 움직이지 않게 챙겨요."],
+    ["major","I","마법사","THE MAGICIAN",["실행","표현","능력"],"필요한 건 이미 다 갖춰져 있어요. 바로 시작해도 돼요.","말만 앞서거나 집중이 흩어지기 쉬운 때예요."],
+    ["major","II","여사제","THE HIGH PRIESTESS",["직관","차분함","비밀"],"서두르지 말고 조용히 지켜보는 게 맞아요.","속마음을 너무 감춰 답답해질 수 있어요."],
+    ["major","III","여황제","THE EMPRESS",["풍요","여유","돌봄"],"따뜻하고 편안한 기운이 자연스럽게 채워져요.","과하게 챙기느라 내 기운이 빠질 수 있어요."],
+    ["major","IV","황제","THE EMPEROR",["안정","기준","주도"],"내 기준을 딱 잡고 움직이면 든든해져요.","고집이 세져 주변과 부딪힐 수 있으니 힘 빼요."],
+    ["major","V","교황","THE HIEROPHANT",["조언","전통","신뢰"],"믿을 만한 사람이나 기본 원칙을 따라가면 좋아요.","남들 시선에 맞춰 나를 억지로 누르지 마세요."],
+    ["major","VI","연인","THE LOVERS",["인연","선택","조화"],"마음이 통하고 중요한 선택이 다가오는 때예요.","망설이다 타이밍을 놓치기 쉬워요."],
+    ["major","VII","전차","THE CHARIOT",["추진력","집중","돌파"],"목표 향해 힘차게 밀고 나가기 딱 좋아요.","조급해져서 방향이 흔들리지 않게 숨 고르세요."],
+    ["major","VIII","힘","STRENGTH",["인내","부드러움","용기"],"세게 맞서기보다 부드럽게 품어 내는 게 이겨요.","참던 피로가 올라올 수 있으니 잠깐 쉬어 가요."],
+    ["major","IX","은둔자","THE HERMIT",["정리","휴식","고민"],"혼자 조용히 생각을 정리하기 좋은 시간이에요.","너무 오래 숨지 말고 작은 소통은 열어 두세요."],
+    ["major","X","운명의 수레바퀴","WHEEL OF FORTUNE",["전환","기회","흐름"],"반가운 반전이나 새 흐름이 열리기 쉬워요.","예상과 다르게 흘러가도 억지로 붙잡지 마세요."],
+    ["major","XI","정의","JUSTICE",["균형","공정","현실"],"주고받은 만큼 깔끔하게 정리되는 흐름이에요.","감정에 치우치지 않게 사실부터 확인해 보세요."],
+    ["major","XII","매달린 사람","THE HANGED MAN",["관점 전환","기다림","멈춤"],"잠깐 멈춰서 다른 시각으로 보면 답이 보여요.","의미 없는 기다림은 이제 정리해도 돼요."],
+    ["major","XIII","죽음","DEATH",["리셋","끝맺음","새 출발"],"묵은 걸 털어 내고 완전히 새 판으로 넘어가요.","끝난 걸 붙잡고 미련을 끌면 더 지쳐요."],
+    ["major","XIV","절제","TEMPERANCE",["조율","균형","회복"],"과하지 않게 맞추면 마음이 편안해지는 때예요.","무리한 욕심은 줄이고 속도 조절을 해 보세요."],
+    ["major","XV","악마","THE DEVIL",["집착","유혹","끌림"],"강한 끌림이 있지만 주도권을 놓치지 않게 조심해요.","답답했던 고리에서 조금씩 빠져나오는 흐름이에요."],
+    ["major","XVI","탑","THE TOWER",["급변","충격","깨달음"],"갑작스러운 변화로 안 맞는 판이 한 번 흔들려요.","큰 변동을 피하고 싶어도 작은 정리는 미리 해요."],
+    ["major","XVII","별","THE STAR",["희망","회복","치유"],"숨통이 트이고 기분 좋은 기대가 피어나요.","자신감이 잠깐 떨어져도 방향은 괜찮아요."],
+    ["major","XVIII","달","THE MOON",["불안","모호함","감성"],"아직 다 안 보이는 게 많아요. 섣불리 단정 말아요.","막연한 걱정이 조금씩 걷히고 현실이 보여요."],
+    ["major","XIX","태양","THE SUN",["밝음","성공","자신감"],"환하고 시원하게 풀리는 좋은 기운이에요.","좋은 흐름이지만 조금 늦게 오거나 기운이 덜 차요."],
+    ["major","XX","심판","JUDGEMENT",["소식","재회","각성"],"기다리던 연락이나 좋은 소식이 오기 쉬워요.","지난 일 자책만 말고 앞으로 걸어가요."],
+    ["major","XXI","세계","THE WORLD",["완성","마무리","성취"],"긴 과정을 예쁘게 매듭짓고 다음 단계로 가요.","마무리가 조금 남았으니 끝까지 챙기면 좋아요."]
+  ];
+
+  function addSuit(suitKey, prefixKr, prefixEn, items) {
+    items.forEach(function (it) {
+      DECK.push([suitKey, it[0], prefixKr + " " + it[1], it[2] + " OF " + prefixEn, it[3], it[4], it[5]]);
+    });
   }
 
-  function formatKoreanDate(key) {
-    var p = key.split("-");
-    if (p.length !== 3) return key;
-    return Number(p[0]) + ". " + String(Number(p[1])).padStart(2, "0") + ". " + String(Number(p[2])).padStart(2, "0");
+  addSuit("cups", "컵", "CUPS", [
+    ["I","에이스","ACE",["설렘","새 감정","호감"],"새로운 호감이나 기분 좋은 마음이 싹터요.","마음을 열어 두고 싶은데 조심스러워요."],
+    ["II","2","TWO",["교감","호감","화해"],"서로 마음이 잘 맞아 대화가 편안해요.","엇갈림이 생기기 쉬우니 오해부터 풀어요."],
+    ["III","3","THREE",["기쁨","모임","축하"],"반가운 만남이나 웃을 일이 생겨요.","주변 말에 휘둘리지 않게 내 중심을 잡아요."],
+    ["IV","4","FOUR",["권태","망설임","휴식"],"잠깐 의욕이 떨어지니 무리하지 말아요.","조금씩 다시 마음이 움직이고 관심을 가져요."],
+    ["V","5","FIVE",["후회","상실","아쉬움"],"아쉬운 일만 보지 말고 남은 것도 챙겨요.","후회에서 조금씩 빠져나와 앞을 봐도 돼요."],
+    ["VI","6","SIX",["추억","옛 인연","순수함"],"옛 기억이 떠오르는 때예요. 반가운 소식이 있을 수 있어요.","지난 기억에 너무 머무르지 않게 털어 내요."],
+    ["VII","7","SEVEN",["상상","선택지","환상"],"하고 싶은 게 많아 고민돼요. 현실부터 체크해요.","헷갈리던 생각이 정리되고 진짜 원하는 게 보여요."],
+    ["VIII","8","EIGHT",["떠남","정리","이동"],"마음이 떠난 자리는 깔끔히 내려놓는 흐름이에요.","미련 때문에 발이 안 떨어질 수 있어요."],
+    ["IX","9","NINE",["만족","소원","뿌듯함"],"바라던 쪽으로 기분 좋게 채워져요.","겉은 괜찮아 보여도 속엔 아쉬움이 남아요."],
+    ["X","10","TEN",["행복","화목","안정"],"주변과 따뜻하고 편안한 시간이 이어져요.","사소한 감정 다툼만 잘 넘기면 괜찮아요."],
+    ["P","시종","PAGE",["호감","소식","순수"],"가볍고 귀여운 호감이나 메시지가 올 수 있어요.","기분이 오락가락해 표현이 서툴러요."],
+    ["N","기사","KNIGHT",["다가옴","고백","감성"],"다정하게 다가오는 사람이나 기분 좋은 제안이에요.","말은 달콤해도 속도는 천천히 확인해요."],
+    ["Q","여왕","QUEEN",["공감","따뜻함","직관"],"내 마음을 잘 돌봐 주면 주변도 부드러워져요.","남 감정까지 다 떠안느라 지칠 수 있어요."],
+    ["K","왕","KING",["성숙","여유","배려"],"감정을 잘 다루고 든든하게 중심을 잡아요.","겉으론 태연해도 속으로 흔들릴 수 있어요."]
+  ]);
+
+  addSuit("wands", "완드", "WANDS", [
+    ["I","에이스","ACE",["열정","새 출발","추진"],"하고 싶은 마음이 확 올라와요. 작게 시작해요.","의욕은 있는데 타이밍이 조금 늦어요."],
+    ["II","2","TWO",["계획","전망","선택"],"더 넓은 그림을 그리며 다음 걸음을 준비해요.","막연한 걱정 때문에 출발이 망설여져요."],
+    ["III","3","THREE",["확장","기대","진전"],"움직인 만큼 좋은 소식을 기다려 볼 때예요.","기다림이 길어지거나 일정이 미뤄질 수 있어요."],
+    ["IV","4","FOUR",["안정","축하","휴식"],"편안하고 반가운 분위기가 감도는 때예요.","작은 불안이 남아 있으니 한 번 더 살펴봐요."],
+    ["V","5","FIVE",["경쟁","다툼","산만함"],"의견 충돌이나 자존심 싸움은 한 발 빼요.","꼬였던 갈등이 조금씩 풀려 가요."],
+    ["VI","6","SIX",["인정","승리","호응"],"노력한 걸 좋게 평가받고 기분 좋아져요.","남 반응만 신경 쓰다 지칠 수 있어요."],
+    ["VII","7","SEVEN",["방어","버팀","소신"],"내 자리를 흔들림 없이 지켜 내는 흐름이에요.","혼자 다 막기 버거우면 도움 요청해도 돼요."],
+    ["VIII","8","EIGHT",["속도","연락","급전개"],"일이 빠르게 굴러가고 연락이 확 오기 쉬워요.","급하게 밀어붙이다 실수할 수 있어요."],
+    ["IX","9","NINE",["인내","경계","마지막 고비"],"조금만 더 버티면 돼요. 무리는 금물!","긴장을 조금 풀고 쉬어 가도 괜찮아요."],
+    ["X","10","TEN",["부담","과로","책임"],"혼자 짊어진 짐이 많아요. 조금 덜어 내요.","부담을 덜어내는 흐름이에요. 거절해도 돼요."],
+    ["P","시종","PAGE",["호기심","소식","활력"],"새로운 흥미와 반가운 소식이 찾아와요.","마음이 앞서기 쉬우니 하나만 골라요."],
+    ["N","기사","KNIGHT",["돌진","열정","행동"],"에너지가 넘쳐 바로 실행하기 좋은 때예요.","성급하게 덤비지 않게 속도만 조절해요."],
+    ["Q","여왕","QUEEN",["자신감","매력","활기"],"당당하고 밝은 에너지가 주변을 끌어들여요.","예민해지기 쉬우니 혼자 쉴 시간을 챙겨요."],
+    ["K","왕","KING",["리더십","결단","추진"],"주도권을 딱 쥐고 시원하게 이끌어 가요.","내 방식만 고집하면 마찰이 생길 수 있어요."]
+  ]);
+
+  addSuit("swords", "소드", "SWORDS", [
+    ["I","에이스","ACE",["명확","결심","새 생각"],"복잡하던 머릿속이 딱 정리되고 답이 보여요.","생각이 많아 결론 내리기 어렵네요."],
+    ["II","2","TWO",["고민","회피","균형"],"지금 당장 고르기 어렵다면 잠깐 보류해요.","이제 눈을 뜨고 결정을 내려야 할 때예요."],
+    ["III","3","THREE",["상처","아픔","서운함"],"마음이 쓰릴 수 있어요. 충분히 다독여 주세요.","아팠던 감정이 조금씩 아물기 시작해요."],
+    ["IV","4","FOUR",["휴식","회복","멈춤"],"잠시 내려놓고 푹 쉬어 가는 게 최고예요.","쉬지 못해 지쳐요. 억지로라도 쉬어요."],
+    ["V","5","FIVE",["갈등","자존심","손해"],"이겨도 찝찝한 싸움은 피하는 게 이득이에요.","싸움을 멈추고 화해할 틈을 찾아 보세요."],
+    ["VI","6","SIX",["이동","회복","전환"],"답답한 상황에서 조금씩 벗어나는 흐름이에요.","아직 정리 못 한 마음이 발목을 잡아요."],
+    ["VII","7","SEVEN",["요령","눈치","비밀"],"숨겨진 게 있거나 말보다 행동을 봐야 해요.","혼자 꼼수 쓰기보다 솔직하게 풀어요."],
+    ["VIII","8","EIGHT",["답답함","제약","걱정"],"스스로 갇혀 있다고 느끼지만 탈출구는 있어요.","조금씩 시야가 트이고 벗어나게 돼요."],
+    ["IX","9","NINE",["불안","밤잠","걱정"],"생각이 너무 커졌어요. 실제보다 과한 걱정이에요.","긴 밤이 지나고 마음이 차분해져요."],
+    ["X","10","TEN",["바닥","끝","재정비"],"가장 힘든 구간을 지나 이제 올라갈 일만 남아요.","서서히 회복되며 다시 힘을 얻기 시작해요."],
+    ["P","시종","PAGE",["정보","관찰","예민"],"눈치 빠르게 알아보고 소식을 챙기는 때예요.","말실수나 괜한 오해를 조심해요."],
+    ["N","기사","KNIGHT",["직진","속도","솔직"],"생각난 대로 시원하게 밀고 나가는 힘이에요.","너무 거칠게 말하지 않게 숨 한 번 골라요."],
+    ["Q","여왕","QUEEN",["이성","분명함","독립"],"차갑고 정확하게 판단하면 실수를 줄여요.","말이 너무 세게 나가지 않게 부드럽게 해요."],
+    ["K","왕","KING",["판단","원칙","냉정"],"감정 빼고 현실적으로 기준을 세우기 좋아요.","지나치게 엄격하면 주변이 숨 막혀해요."]
+  ]);
+
+  addSuit("pentacles", "펜타클", "PENTACLES", [
+    ["I","에이스","ACE",["기회","돈","실속"],"돈이나 일에서 반가운 새 기회가 들어와요.","기회가 오지만 아직 타이밍이 덜 맞아요."],
+    ["II","2","TWO",["균형","바쁨","조율"],"이것저것 동시에 챙기는 바쁜 흐름이에요.","일정이 벅찰 수 있으니 하나는 덜어 내요."],
+    ["III","3","THREE",["협업","실력","인정"],"주변과 손 맞추며 실력을 인정받기 좋아요.","손발이 덜 맞으니 역할부터 다시 맞춰요."],
+    ["IV","4","FOUR",["안정","보관","지킴"],"있는 걸 잘 지키고 아끼기 좋은 때예요.","너무 움켜쥐기보다 필요한 곳엔 써도 돼요."],
+    ["V","5","FIVE",["어려움","외로움","부족"],"힘들다고 느끼지만 주변에 도움의 문은 열려 있어요.","답답했던 상황이 조금씩 풀려 나아요."],
+    ["VI","6","SIX",["나눔","도움","균형"],"주고받는 관계에서 따뜻한 도움을 받아요.","한쪽으로 치우치지 않게 선을 잘 지켜요."],
+    ["VII","7","SEVEN",["기다림","점검","결실"],"지금까지 쌓은 걸 점검하고 기다리는 때예요.","조급하게 결과를 재촉하지 말아요."],
+    ["VIII","8","EIGHT",["노력","연습","집중"],"꾸준히 갈고닦는 만큼 실력이 탄탄해져요.","지루해지거나 완벽주의로 지칠 수 있어요."],
+    ["IX","9","NINE",["여유","보상","자립"],"스스로 일궈 낸 여유를 누리기 좋은 때예요.","남과 비교하느라 만족감이 줄 수 있어요."],
+    ["X","10","TEN",["안정","가족","풍요"],"탄탄하고 오래가는 안정을 기대해 볼 수 있어요.","집안·돈 문제는 미리 소통해 두는 게 좋아요."],
+    ["P","시종","PAGE",["배움","새 일","계획"],"차근차근 배우고 현실적인 목표를 세우기 좋아요.","산만해지지 않게 끝까지 이어 가요."],
+    ["N","기사","KNIGHT",["성실","꾸준함","신중"],"느려도 확실하게 한 걸음씩 쌓아 가는 흐름이에요.","너무 답답하거나 제자리걸음처럼 느껴져요."],
+    ["Q","여왕","QUEEN",["실속","돌봄","포근함"],"생활과 마음을 모두 알뜰하고 따뜻하게 챙겨요.","내 몫도 먼저 챙기면서 베푸세요."],
+    ["K","왕","KING",["안정","성공","신뢰"],"돈·일 모두 든든하게 자리 잡는 힘 있는 흐름이에요.","현실 계산에만 너무 치우치지 않게 봐요."]
+  ]);
+
+  var state = {
+    tab: "draw",
+    spreadId: "three",
+    topic: "오늘의 운세",
+    question: "",
+    allowRev: true,
+    pool: [],
+    picked: [],
+    dexFilter: "all"
+  };
+
+  function getSpread() {
+    return SPREADS.find(function (s) { return s.id === state.spreadId; }) || SPREADS[0];
   }
 
-  function formatShortDate(key) {
-    var p = key.split("-");
-    if (p.length !== 3) return key;
-    return Number(p[1]) + "/" + Number(p[2]);
-  }
+  function storageGet(k) { try { return localStorage.getItem(k); } catch (e) { return null; } }
+  function storageSet(k, v) { try { localStorage.setItem(k, v); } catch (e) {} }
 
-  function pickThree(seedOffset) {
-    var pool = DECK.slice();
-    var seed = 0;
-    var s = getTodayKey() + "-" + currentTopic + "-" + seedOffset;
-    for (var i = 0; i < s.length; i++) {
-      seed = (seed * 31 + s.charCodeAt(i)) >>> 0;
-    }
-    var out = [];
-    for (var k = 0; k < 3; k++) {
-      seed = (seed * 1664525 + 1013904223) >>> 0;
-      out.push(pool.splice(seed % pool.length, 1)[0]);
-    }
-    return out;
-  }
-
-  function storageGet(k) {
-    try { return localStorage.getItem(k); } catch (e) { return null; }
-  }
-  function storageSet(k, v) {
-    try { localStorage.setItem(k, v); } catch (e) {}
-  }
-
-  var todayLine = document.getElementById("todayLine");
-  var spreadEl = document.getElementById("spread");
-  var emptyHint = document.getElementById("emptyHint");
-  var readingPanel = document.getElementById("readingPanel");
-  var readingTitle = document.getElementById("readingTitle");
-  var readingTag = document.getElementById("readingTag");
-  var readingKeyword = document.getElementById("readingKeyword");
-  var readingBody = document.getElementById("readingBody");
-  var readingTip = document.getElementById("readingTip");
-  var resetBtn = document.getElementById("resetBtn");
-  var historyBox = document.getElementById("historyBox");
-  var historyList = document.getElementById("historyList");
-  var topicButtons = document.querySelectorAll(".topic-btn");
-
-  var todayKey = getTodayKey();
-  var currentTopic = "general";
-  var drawRound = 0;
-  var currentCards = [];
-  var pickedIndex = null;
-
-  todayLine.textContent = formatKoreanDate(todayKey) + " · 오늘의 타로";
-
-  function renderSpread() {
-    spreadEl.innerHTML = "";
-    currentCards.forEach(function (card, idx) {
+  function renderSetup() {
+    var sg = document.getElementById("spreadGrid");
+    sg.innerHTML = "";
+    SPREADS.forEach(function (sp) {
       var btn = document.createElement("button");
       btn.type = "button";
-      btn.className = "card-slot";
-      btn.setAttribute("aria-label", (idx + 1) + "번 카드 선택");
-
-      if (pickedIndex !== null) {
-        if (idx === pickedIndex) btn.classList.add("flipped", "selected");
-        else btn.classList.add("dimmed");
-      }
-
+      btn.className = "spread-card" + (sp.id === state.spreadId ? " active" : "");
       btn.innerHTML =
-        '<div class="card-inner">' +
-          '<div class="card-face card-back">' +
-            '<span class="card-slot-num">' + SLOT_ROMAN[idx] + '</span>' +
-          '</div>' +
-          '<div class="card-face card-front">' +
-            '<span class="arcana-num">' + card.num + '</span>' +
-            '<span class="arcana-divider" aria-hidden="true"></span>' +
-            '<span class="arcana-title">' + card.name + '</span>' +
-            '<span class="arcana-kw">' + card.kwShort + '</span>' +
-          '</div>' +
-        '</div>';
-
+        '<div class="spread-name">' + sp.name + '<span class="spread-count">' + sp.count + '장</span></div>' +
+        '<p class="spread-desc">' + sp.desc + '</p>';
       btn.addEventListener("click", function () {
-        if (pickedIndex !== null) return;
-        selectCard(idx);
+        state.spreadId = sp.id;
+        renderSetup();
       });
+      sg.appendChild(btn);
+    });
 
-      spreadEl.appendChild(btn);
+    var tc = document.getElementById("topicChips");
+    tc.innerHTML = "";
+    TOPICS.forEach(function (t) {
+      var btn = document.createElement("button");
+      btn.type = "button";
+      btn.className = "chip" + (t === state.topic ? " active" : "");
+      btn.textContent = t;
+      btn.addEventListener("click", function () {
+        state.topic = t;
+        renderSetup();
+      });
+      tc.appendChild(btn);
     });
   }
 
-  function showReading(card, topic) {
-    readingTitle.textContent = card.num + ". " + card.name;
-    readingTag.textContent = TOPIC_LABELS[topic] || TOPIC_LABELS.general;
-    readingKeyword.textContent = card.keyword;
-    readingBody.textContent = card[topic] || card.general;
-    readingTip.textContent = card.tip;
-
-    emptyHint.classList.add("hidden");
-    readingPanel.classList.remove("hidden", "entering");
-    void readingPanel.offsetWidth;
-    readingPanel.classList.add("entering");
+  function showDrawView(id) {
+    ["viewSetup", "viewShuffle", "viewPick", "viewResult"].forEach(function (v) {
+      document.getElementById(v).classList.toggle("hidden", v !== id);
+    });
+    window.scrollTo({ top: 0, behavior: "instant" });
   }
 
-  function selectCard(idx) {
-    pickedIndex = idx;
-    var card = currentCards[idx];
-
-    spreadEl.querySelectorAll(".card-slot").forEach(function (el, i) {
-      if (i === idx) el.classList.add("flipped", "selected");
-      else el.classList.add("dimmed");
+  function startShuffle() {
+    state.question = document.getElementById("questionInput").value.trim();
+    var shuffled = DECK.slice();
+    for (var i = shuffled.length - 1; i > 0; i--) {
+      var j = Math.floor(Math.random() * (i + 1));
+      var tmp = shuffled[i];
+      shuffled[i] = shuffled[j];
+      shuffled[j] = tmp;
+    }
+    state.pool = shuffled.slice(0, 24).map(function (c) {
+      return { card: c, reversed: state.allowRev ? Math.random() < 0.35 : false };
     });
+    state.picked = [];
 
-    storageSet("draw:" + todayKey, JSON.stringify({
-      name: card.name,
-      num: card.num,
-      topic: currentTopic,
-      slot: idx,
-      round: drawRound
-    }));
-
+    showDrawView("viewShuffle");
     setTimeout(function () {
-      showReading(card, currentTopic);
-      renderHistory();
-    }, 340);
+      renderPicker();
+      showDrawView("viewPick");
+    }, 1350);
   }
 
-  function renderHistory() {
+  function renderPicker() {
+    var sp = getSpread();
+    var step = state.picked.length;
+    var sub = document.getElementById("pickSub");
+    if (step < sp.count) {
+      sub.textContent = sp.slots[step] + " 자리 · " + (step + 1) + "번째 카드를 고르는 중이에요 (" + step + "/" + sp.count + ")";
+    } else {
+      sub.textContent = "다 골랐어요! 카드를 펼치는 중이에요...";
+    }
+
+    var sr = document.getElementById("slotsRow");
+    sr.innerHTML = "";
+    sp.slots.forEach(function (label, idx) {
+      var box = document.createElement("div");
+      box.className = "slot-box" + (idx < step ? " filled" : "") + (idx === step ? " current" : "");
+      box.innerHTML = '<div class="slot-frame">' + (idx + 1) + '</div><div class="slot-label">' + label + '</div>';
+      sr.appendChild(box);
+    });
+
+    var pg = document.getElementById("pickGrid");
+    pg.innerHTML = "";
+    state.pool.forEach(function (entry, idx) {
+      var btn = document.createElement("button");
+      btn.type = "button";
+      btn.className = "pick-card" + (state.picked.indexOf(idx) >= 0 ? " picked" : "");
+      var tilt = ((idx * 7) % 9) - 4;
+      btn.style.transform = "rotate(" + (tilt * 0.8) + "deg)";
+      btn.setAttribute("aria-label", (idx + 1) + "번 카드");
+      btn.addEventListener("click", function () {
+        if (state.picked.length >= sp.count || state.picked.indexOf(idx) >= 0) return;
+        state.picked.push(idx);
+        renderPicker();
+        if (state.picked.length === sp.count) {
+          setTimeout(renderResult, 420);
+        }
+      });
+      pg.appendChild(btn);
+    });
+  }
+
+  function saveJournal(sp, picks) {
+    var d = new Date();
+    var ts = d.getFullYear() + "." + String(d.getMonth() + 1).padStart(2, "0") + "." + String(d.getDate()).padStart(2, "0") + " " + String(d.getHours()).padStart(2, "0") + ":" + String(d.getMinutes()).padStart(2, "0");
+    var key = "journal:" + Date.now();
+    storageSet(key, JSON.stringify({
+      ts: ts,
+      spread: sp.name,
+      topic: state.topic,
+      question: state.question || (state.topic + " · " + sp.name),
+      cards: picks.map(function (p) { return p.card[2] + (p.reversed ? "(역)" : ""); })
+    }));
+  }
+
+  function renderResult() {
+    var sp = getSpread();
+    var picks = state.picked.map(function (idx) { return state.pool[idx]; });
+    saveJournal(sp, picks);
+
+    var rg = document.getElementById("resultGrid");
+    rg.className = "result-grid cols-" + sp.count;
+    rg.innerHTML = "";
+
+    var rl = document.getElementById("readingList");
+    rl.innerHTML = "";
+
+    picks.forEach(function (p, i) {
+      var c = p.card;
+      var suit = c[0], num = c[1], kr = c[2], en = c[3], kws = c[4], up = c[5], rev = c[6];
+      var orientLabel = p.reversed ? "역방향" : "정방향";
+
+      var cw = document.createElement("div");
+      cw.className = "res-card-wrap";
+      cw.innerHTML =
+        '<div class="res-pos">' + sp.slots[i] + '</div>' +
+        '<div class="res-art' + (p.reversed ? ' reversed' : '') + '" style="background-image:url(\'' + ART_MAP[suit] + '\')">' +
+          '<div class="res-art-badge">' + num + '<br>' + kr + '</div>' +
+        '</div>' +
+        '<div class="res-name">' + kr + '</div>' +
+        '<div class="res-orient' + (p.reversed ? ' rev' : '') + '">' + orientLabel + '</div>';
+      rg.appendChild(cw);
+
+      var item = document.createElement("div");
+      item.className = "reading-item";
+      item.innerHTML =
+        '<div class="ri-head">' +
+          '<span class="ri-pos">' + sp.slots[i] + '</span>' +
+          '<span class="ri-kr">' + kr + '</span>' +
+          '<span class="ri-en">' + en + ' · ' + orientLabel + '</span>' +
+        '</div>' +
+        '<div class="kw-row">' + kws.map(function (k) { return '<span class="kw-pill">' + k + '</span>'; }).join("") + '</div>' +
+        '<p class="ri-text">' + (p.reversed ? rev : up) + '</p>';
+      rl.appendChild(item);
+    });
+
+    showDrawView("viewResult");
+  }
+
+  // Encyclopedia
+  var DEX_FILTERS = [
+    ["all", "전체 78"],
+    ["major", "메이저"],
+    ["cups", "컵"],
+    ["wands", "완드"],
+    ["swords", "소드"],
+    ["pentacles", "펜타클"]
+  ];
+
+  function renderDex() {
+    var fr = document.getElementById("dexFilters");
+    fr.innerHTML = "";
+    DEX_FILTERS.forEach(function (f) {
+      var b = document.createElement("button");
+      b.type = "button";
+      b.className = "chip" + (state.dexFilter === f[0] ? " active" : "");
+      b.textContent = f[1];
+      b.addEventListener("click", function () {
+        state.dexFilter = f[0];
+        renderDex();
+      });
+      fr.appendChild(b);
+    });
+
+    var dg = document.getElementById("dexGrid");
+    dg.innerHTML = "";
+    DECK.filter(function (c) { return state.dexFilter === "all" || c[0] === state.dexFilter; })
+      .forEach(function (c) {
+        var btn = document.createElement("button");
+        btn.type = "button";
+        btn.className = "dex-item";
+        btn.innerHTML =
+          '<div class="dex-thumb" style="background-image:url(\'' + ART_MAP[c[0]] + '\')"><span>' + c[1] + '</span></div>' +
+          '<div class="dex-name">' + c[2] + '</div>';
+        btn.addEventListener("click", function () { openModal(c); });
+        dg.appendChild(btn);
+      });
+  }
+
+  function openModal(c) {
+    document.getElementById("mName").textContent = c[2];
+    document.getElementById("mEn").textContent = c[3];
+    document.getElementById("mKw").innerHTML = c[4].map(function (k) { return '<span class="kw-pill">' + k + '</span>'; }).join("");
+    document.getElementById("mUp").textContent = c[5];
+    document.getElementById("mRev").textContent = c[6];
+    document.getElementById("cardModal").classList.remove("hidden");
+  }
+
+  document.getElementById("mClose").addEventListener("click", function () {
+    document.getElementById("cardModal").classList.add("hidden");
+  });
+  document.getElementById("cardModal").addEventListener("click", function (e) {
+    if (e.target === this) this.classList.add("hidden");
+  });
+
+  // Journal
+  function renderJournal() {
+    var box = document.getElementById("journalContainer");
     var keys = [];
     try {
       for (var i = 0; i < localStorage.length; i++) {
         var k = localStorage.key(i);
-        if (k && k.indexOf("draw:") === 0) keys.push(k);
+        if (k && k.indexOf("journal:") === 0) keys.push(k);
       }
     } catch (e) {}
-
     keys.sort().reverse();
-    keys = keys.slice(0, 5);
 
     if (keys.length === 0) {
-      historyBox.classList.add("hidden");
+      box.innerHTML = '<div class="empty-state">아직 뽑은 기록이 없어요.<br>첫 카드를 뽑아 보세요 🌿</div>';
       return;
     }
 
-    historyList.innerHTML = "";
-    keys.forEach(function (k) {
-      var raw = storageGet(k);
-      if (!raw) return;
+    var html = '<div class="journal-list">';
+    keys.slice(0, 20).forEach(function (k) {
       try {
-        var entry = JSON.parse(raw);
-        var li = document.createElement("li");
-        li.className = "history-item";
-        var d = document.createElement("span");
-        d.className = "history-date";
-        d.textContent = formatShortDate(k.slice(5)) + " · " + (TOPIC_LABELS[entry.topic] || "전체 흐름");
-        var c = document.createElement("span");
-        c.className = "history-card";
-        c.textContent = entry.num + ". " + entry.name;
-        li.appendChild(d);
-        li.appendChild(c);
-        historyList.appendChild(li);
-      } catch (e) {}
+        var e = JSON.parse(storageGet(k));
+        html +=
+          '<div class="journal-item">' +
+            '<div class="j-meta"><span>' + e.topic + ' · ' + e.spread + '</span><span>' + e.ts + '</span></div>' +
+            '<div class="j-q"></div>' +
+            '<div class="j-cards">' + e.cards.join(" · ") + '</div>' +
+          '</div>';
+      } catch (err) {}
     });
+    html += '</div>';
+    box.innerHTML = html;
 
-    historyBox.classList.remove("hidden");
+    // Safely fill question text using textContent
+    var items = box.querySelectorAll(".j-q");
+    var idx = 0;
+    keys.slice(0, 20).forEach(function (k) {
+      try {
+        var e = JSON.parse(storageGet(k));
+        if (items[idx]) items[idx].textContent = e.question;
+        idx++;
+      } catch (err) {}
+    });
   }
 
-  function resetSpread(incrementRound) {
-    if (incrementRound) drawRound += 1;
-    pickedIndex = null;
-    currentCards = pickThree(drawRound);
-    readingPanel.classList.add("hidden");
-    emptyHint.classList.remove("hidden");
-    renderSpread();
-  }
+  // Events
+  document.getElementById("revToggle").addEventListener("click", function () {
+    state.allowRev = !state.allowRev;
+    this.classList.toggle("checked", state.allowRev);
+    this.setAttribute("aria-checked", String(state.allowRev));
+  });
 
-  topicButtons.forEach(function (btn) {
+  document.getElementById("shuffleBtn").addEventListener("click", startShuffle);
+  document.getElementById("againBtn").addEventListener("click", function () {
+    showDrawView("viewSetup");
+  });
+
+  document.querySelectorAll(".nav-btn").forEach(function (btn) {
     btn.addEventListener("click", function () {
-      var nextTopic = btn.getAttribute("data-topic");
-      if (nextTopic === currentTopic && pickedIndex === null) return;
-      currentTopic = nextTopic;
-      topicButtons.forEach(function (b) {
-        b.setAttribute("aria-pressed", String(b === btn));
+      var tab = btn.getAttribute("data-tab");
+      state.tab = tab;
+      document.querySelectorAll(".nav-btn").forEach(function (b) {
+        b.classList.toggle("active", b === btn);
       });
-      if (pickedIndex !== null) showReading(currentCards[pickedIndex], currentTopic);
-      else resetSpread(false);
+      document.getElementById("tabDraw").classList.toggle("hidden", tab !== "draw");
+      document.getElementById("tabDex").classList.toggle("hidden", tab !== "dex");
+      document.getElementById("tabJournal").classList.toggle("hidden", tab !== "journal");
+      if (tab === "dex") renderDex();
+      if (tab === "journal") renderJournal();
     });
   });
 
-  resetBtn.addEventListener("click", function () {
-    resetSpread(true);
-  });
-
-  var savedRaw = storageGet("draw:" + todayKey);
-  if (savedRaw) {
-    try {
-      var saved = JSON.parse(savedRaw);
-      if (saved && saved.topic && TOPIC_LABELS[saved.topic]) {
-        currentTopic = saved.topic;
-        topicButtons.forEach(function (b) {
-          b.setAttribute("aria-pressed", String(b.getAttribute("data-topic") === currentTopic));
-        });
-      }
-      drawRound = typeof saved.round === "number" ? saved.round : 0;
-      currentCards = pickThree(drawRound);
-      var matchIdx = currentCards.findIndex(function (c) { return c.name === saved.name; });
-      if (matchIdx >= 0) {
-        pickedIndex = matchIdx;
-        renderSpread();
-        showReading(currentCards[matchIdx], currentTopic);
-      } else {
-        resetSpread(false);
-      }
-    } catch (e) {
-      resetSpread(false);
-    }
-  } else {
-    resetSpread(false);
-  }
-
-  renderHistory();
+  renderSetup();
 })();
 </script>
 </body>
